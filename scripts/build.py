@@ -67,13 +67,17 @@ def build(root=ROOT):
             page = page.replace(placeholder, escape(tool[key], quote=True))
         page = page.replace("BUILD_DATE_UTC", datetime.now(timezone.utc).date().isoformat())
         snapshot = json.loads((stage / "data/lights.json").read_text())
+        licence = snapshot["licence"]
+        if urlsplit(licence).scheme != "https":
+            raise ValueError("The dataset licence needs an HTTPS URL")
         example = generate(stage, snapshot)
         if example is None:
             raise ValueError('Light index contains no eligible records')
         page = (page.replace('{{EXAMPLE_NAME}}', escape(example['name']))
                     .replace('{{EXAMPLE_PATH}}', light_key(example))
                     .replace('{{EXAMPLE_MEANING}}', escape(interpretation(example)))
-                    .replace('{{LIGHT_COUNT}}', format(len(snapshot['lights']), ',')))
+                    .replace('{{LIGHT_COUNT}}', format(len(snapshot['lights']), ','))
+                    .replace('{{DATASET_LICENCE}}', escape(licence, quote=True)))
         retrieved = snapshot.get("retrieved")
         if retrieved is not None:
             retrieved = date.fromisoformat(retrieved).isoformat()

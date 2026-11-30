@@ -26,6 +26,8 @@ Profiles keep the native volume and light identifier. A decimal point becomes `-
 
 ## Source licence
 
+The dataset section identifies the Canadian Coast Guard as creator and publishes the licence link from the saved snapshot alongside the JSON download.
+
 Contains information published by the Canadian Coast Guard and Department of Fisheries and Oceans licensed under the [Canadian Coast Guard Open Information Licence](https://www.canada.ca/en/canadian-coast-guard/corporate/publications/open-information-licence.html). This Information is available in its original format for free download on the [Canadian Coast Guard website](https://www.canada.ca/en/canadian-coast-guard.html) and the [Monthly Edition of the Notices to Mariners (NOTMAR) website](https://notmar.gc.ca/).
 
 The light dataset carries this attribution in its metadata. Background map tiles are from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright); Leaflet's licence is in web/vendor/LICENSE. Queries and exercise answers stay in the browser. Map tile requests go to OpenStreetMap.

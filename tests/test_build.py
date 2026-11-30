@@ -41,6 +41,12 @@ class BuildTests(unittest.TestCase):
         data = json.loads((output / "data/lights.json").read_text())
         self.assertEqual(status["retrieved"], data["retrieved"])
         self.assertEqual(status["lights"], len(data["lights"]))
+        page = (output / "index.html").read_text()
+        dataset = page.split('id="dataset"', 1)[1].split('</div>', 1)[0]
+        self.assertIn('itemprop="creator" itemscope itemtype="https://schema.org/Organization"', dataset)
+        self.assertIn('<span itemprop="name">Canadian Coast Guard</span>', dataset)
+        self.assertIn(f'itemprop="license" href="{data["licence"]}"', dataset)
+        self.assertIn('itemprop="contentUrl" href="./data/lights.json"', dataset)
         urls = [u.text for u in ElementTree.parse(output / "sitemap.xml").findall(".//{*}loc")]
         self.assertEqual(len(urls), 1+len(data['lights'])+len({r['section'] for r in data['lights']}))
         self.assertEqual(len(set(urls)), len(urls))
