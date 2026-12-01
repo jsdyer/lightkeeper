@@ -51,12 +51,14 @@ export function nearest(lights,light,limit=6) {
 
 export function search(lights, sections, query, coast) {
   const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'');
-  const words = normalize(query.trim()).split(/\s+/).filter(Boolean);
+  const words = normalize(query.trim())
+    .replace(/\bll[\s-]*(\d+(?:\.\d+)?)(?=\s|$)/g, 'll:$1')
+    .split(/\s+/).filter(Boolean);
   return lights.filter(r=>{
     const section=sections[r.section];
     if (coast && section.volume!==coast) return false;
     const hay=normalize([r.name,r.number,section.area,section.volume,signature(r),colours[r.colour]||''].join(' '));
-    return words.every(w=>hay.includes(w));
+    return words.every(word => word.startsWith('ll:') ? r.number === word.slice(3) : hay.includes(word));
   });
 }
 

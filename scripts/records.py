@@ -129,7 +129,7 @@ def profile(light,section,retrieved,near,matching):
     volume=escape(section['volume'])
     title=f"{light['name']} · {section['volume']} LL {light['number']} signal"
     summary=f"{light['name']} in {section['area']} shows {signature(light)}. {interpretation(light)}"
-    rows=[('List number',f'{volume} LL {num}'),('Published position', f"{abs(light['lat']):.5f}° {'N' if light['lat']>=0 else 'S'}, {abs(light['lon']):.5f}° {'E' if light['lon']>=0 else 'W'}")]
+    rows=[('List of Lights number',f'{volume} LL {num}'),('Published position', f"{abs(light['lat']):.5f}° {'N' if light['lat']>=0 else 'S'}, {abs(light['lon']):.5f}° {'E' if light['lon']>=0 else 'W'}")]
     if light.get('height') is not None: rows.append(('Focal height',number(light['height'])+' m'))
     if light.get('range') is not None: rows.append(('Nominal range',number(light['range'])+' nautical miles'))
     facts=''.join(f'<div><dt>{label}</dt><dd>{value}</dd></div>' for label,value in rows)

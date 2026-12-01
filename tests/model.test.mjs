@@ -25,3 +25,12 @@ test('each question has three distinct signals and one valid answer',()=>{
  const q=challenge(data.lights);assert.equal(new Set(q.choices.map(signature)).size,3);
  assert.ok(q.choices.includes(q.target));assert.equal(challenge([peggy]),null);
 });
+
+test('a prefixed light number is exact and can be combined with a volume or name', () => {
+  const ids = (q, coast = '') => search(data.lights, data.sections, q, coast).map(light => light.id);
+  for (const query of ['LL881', 'll 881', 'Atlantic LL-881', 'LL881 Henry Island']) {
+    assert.deepEqual(ids(query), ['atl-881']);
+  }
+  assert.deepEqual(ids('LL 881.1'), ['atl-881.1']);
+  assert.deepEqual(ids('LL881', 'Pacific'), []);
+});
