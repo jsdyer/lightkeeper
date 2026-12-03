@@ -2,8 +2,9 @@
 from bisect import bisect_left
 from collections import defaultdict
 from datetime import datetime
+from hashlib import sha256
 from html import escape
-from math import asin, cos, radians, sin, sqrt
+from math import asin, cos, isclose, radians, sin, sqrt
 import re
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
@@ -121,14 +122,46 @@ def permalink(light,view,other=None):
     return '../../#'+escape(urlencode(params),quote=True)
 
 
-def profile(light,section,retrieved,near,matching):
+def signal_id(chars):
+    return 'signal-' + sha256(chars.encode()).hexdigest()[:16]
+
+
+def strip(light):
+    """Draw one cycle only when the remarks account for the whole period."""
+    times = light.get('durations')
+    period = light.get('period')
+    if (not times or not period or len(times) % 2 or min(times) <= 0
+            or not isclose(sum(times), period)):
+        return ''
+    blocks = ''.join(f'<span style="flex:{number(t)}"></span>' for t in times)
+    return (f'<div class="cycle-strip" aria-hidden="true">{blocks}</div>'
+            f'<small>One {number(period)} s cycle, read left to right. Gold means lit. Width shows duration.</small>')
+
+
+def section_chart(groups, total):
+    bars = []
+    for chars, lights in sorted(groups.items(), key=lambda item: (-len(item[1]), item[0])):
+        matches = ''.join(f'<li><a href="../{key(r)}/">{escape(r["name"])} · LL {escape(r["number"])}</a></li>'
+                          for r in lights)
+        bars.append(f'<details id="{signal_id(chars)}"><summary><strong>{escape(chars)}</strong> '
+                    f'· {len(lights):,} of {total:,}<span class="share" aria-hidden="true">'
+                    f'<span style="width:{100*len(lights)/total:.4f}%"></span></span></summary>'
+                    f'<ul class="record-list">{matches}</ul></details>')
+    return ('<section class="signal-chart"><h2>How common is each signal?</h2>'
+            '<p>Open a bar to see the matching lights, or <a href="#names">browse by name</a>. '
+            'Each bar shows the share of positioned records in this section of the Coast Guard snapshot. '
+            'Groups match the listed rhythm, colour and period when given. Individual flash durations can differ.</p>'
+            + ''.join(bars) + '</section>')
+
+
+def profile(light,section,retrieved,near,matching,section_matches,section_total):
     name=escape(light['name'])
     num=escape(light['number'])
     chars=escape(signature(light))
     area=escape(section['area'])
     volume=escape(section['volume'])
     title=f"{light['name']} · {section['volume']} LL {light['number']} signal"
-    summary=f"{light['name']} in {section['area']} shows {signature(light)}. {interpretation(light)}"
+    summary=f"{light['name']} (LL {light['number']}) in {section['area']} shows {signature(light)}. {interpretation(light)}"
     rows=[('List of Lights number',f'{volume} LL {num}'),('Published position', f"{abs(light['lat']):.5f}° {'N' if light['lat']>=0 else 'S'}, {abs(light['lon']):.5f}° {'E' if light['lon']>=0 else 'W'}")]
     if light.get('height') is not None: rows.append(('Focal height',number(light['height'])+' m'))
     if light.get('range') is not None: rows.append(('Nominal range',number(light['range'])+' nautical miles'))
@@ -136,7 +169,7 @@ def profile(light,section,retrieved,near,matching):
     timing=''
     if light.get('durations'):
         phases=' · '.join(f'{"Lit" if i%2==0 else "Dark"} {number(t)} s' for i,t in enumerate(light['durations']))
-        timing=f'<p><strong>Timing in the source remarks</strong><br>{phases}.</p>'
+        timing=f'<p><strong>Timing in the source remarks</strong><br>{phases}.</p>'+strip(light)
     elif light['rhythm']=='Iso' and light['period'] and ' ' not in light['colour']:
         timing=f'<p>Each half of the cycle lasts {number(light["period"]/2)} seconds.</p>'
     if light['rhythm']=='F' and ' ' not in light['colour']:
@@ -166,9 +199,16 @@ def profile(light,section,retrieved,near,matching):
                    '<em>Europe</em> in English Bay on 21 January 2023. '
                    '<a href="https://coolcode.ca/spillledger/records/incidents/europe-2023-01-21-english-bay-vancouver-british-columbia/">'
                    'Read the English Bay incident record in Spill Ledger</a>.</p>')
+    chart = f"../{section_key(light['section'])}/#{signal_id(signature(light))}"
+    share = (f'Only this light among the {section_total:,} positioned records in {area} lists {chars}.'
+             if section_matches == 1 else
+             f'{section_matches:,} of {section_total:,} positioned records in {area} list {chars}, including this light.')
+    frequency = (f'<p><a class="section-match" href="{chart}">See this signal in the section chart</a>. '
+                 f'{share} '
+                 f'<a href="{section_url}">Check the Coast Guard table</a>.</p>')
     body=f'''<p class="record-kicker">{volume} · LL {num}</p><h1>{name}</h1><p><a href="../{section_key(light['section'])}/">{area}</a></p>
 <section class="record-signal"><h2>{chars}</h2><p>{escape(interpretation(light))}</p>{timing}<div class="record-actions"><a href="{permalink(light,'signal')}">{action}</a><a href="{permalink(light,'map')}">Locate on the map</a></div></section>
-<dl class="record-facts">{facts}</dl>{related}{same}{context}<h2>Coast Guard record</h2><p>Look for LL {num} in the <a href="{section_url}">{area} table</a>. Section correction edition {escape(official_date(section))}.{check}</p><p>Read the <a href="{GUIDE}">Coast Guard’s signal guide</a> for the notation. For navigation, use current official charts and notices.</p>'''
+<dl class="record-facts">{facts}</dl>{frequency}{related}{same}{context}<h2>Coast Guard record</h2><p>Look for LL {num} in the <a href="{section_url}">{area} table</a>. Section correction edition {escape(official_date(section))}.{check}</p><p>Read the <a href="{GUIDE}">Coast Guard’s signal guide</a> for the notation. For navigation, use current official charts and notices.</p>'''
     return htmlpage(key(light)+'/', title, summary, body)
 
 
@@ -192,8 +232,15 @@ def generate(stage,snapshot):
         signatures[signature(r)].append(r)
         by_section[r['section']].append(r)
     groups={chars:Neighbours(group) for chars,group in signatures.items()}
+    charts = {}
+    for code, group in by_section.items():
+        group.sort(key=lambda r:(r['name'].casefold(),r['id']))
+        charts[code] = defaultdict(list)
+        for r in group:
+            charts[code][signature(r)].append(r)
     for r in records:
-        write(key(r)+'/',profile(r,sections[r['section']],snapshot.get('retrieved'),geography.closest(r,2),groups[signature(r)].closest(r,1)))
+        count = len(charts[r['section']][signature(r)])
+        write(key(r)+'/',profile(r,sections[r['section']],snapshot.get('retrieved'),geography.closest(r,2),groups[signature(r)].closest(r,1),count,len(by_section[r['section']])))
     volumes=defaultdict(list)
     for code,group in sorted(by_section.items(),key=lambda x:sections[x[0]]['area']):
         section=sections[code]
@@ -202,9 +249,10 @@ def generate(stage,snapshot):
         count=len(group)
         route=section_key(code)+'/'
         volumes[volume].append(f'<li><a href="{route}">{escape(area)}</a> · {count:,} lights</li>')
-        links=''.join(f'<li><a href="../{key(r)}/">{escape(r["name"])} · LL {escape(r["number"])}</a><span>{escape(signature(r))}</span></li>' for r in sorted(group,key=lambda r:(r['name'].casefold(),r['id'])))
-        desc=f'{count:,} positioned lights in the {volume} volume for {area}. Open a list number to read its signal and compare nearby lights.'
-        write(route,htmlpage(route,area+' · '+volume+' light directory',desc,f'<p class="record-kicker">{escape(volume)} volume</p><h1>{escape(area)}</h1><p>{escape(desc)}</p><p>Section correction edition {escape(official_date(section))}. <a href="{escape(section["url"],quote=True)}">Official Coast Guard table</a></p><ul class="record-list directory-list">{links}</ul>'))
+        links=''.join(f'<li><a href="../{key(r)}/">{escape(r["name"])} · LL {escape(r["number"])}</a><span>{escape(signature(r))}</span></li>' for r in group)
+        noun = 'light' if count == 1 else 'lights'
+        desc=f'{count:,} positioned {noun} in the {volume} volume for {area}. See how often each signal appears or find a light by name and list number.'
+        write(route,htmlpage(route,area+' · '+volume+' light directory',desc,f'<p class="record-kicker">{escape(volume)} volume</p><h1>{escape(area)}</h1><p>{escape(desc)}</p><p>Section correction edition {escape(official_date(section))}. <a href="{escape(section["url"],quote=True)}">Official Coast Guard table</a></p>{section_chart(charts[code],count)}<h2 id="names">Lights by name</h2><ul class="record-list directory-list">{links}</ul>'))
     lights={r['id']:r for r in records}
     examples=[lights[i] for i in ('atl-487','pac-386','nl-1') if i in lights]
     sample=''.join(f'<li><a href="{key(r)}/">{escape(r["name"])}</a><span>{escape(signature(r))} · LL {escape(r["number"])}</span></li>' for r in examples)

@@ -60,6 +60,12 @@ def main():
                 assert page.locator('h1').inner_text() == 'Point Atkinson'
                 assert page.url.endswith('/records/pac-386/')
                 assert 'Lit 0.25 s' in page.locator('main').inner_text()
+                assert page.locator('.cycle-strip').is_visible()
+                page.locator('.section-match').click()
+                group = page.locator('.signal-chart details:target')
+                group.locator('summary').click()
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                group.locator('a[href="../pac-386/"]').click()
                 page.get_by_role('link', name='Open signal player', exact=True).click()
                 page.locator('#preview button').wait_for()
                 assert page.locator('#map-light').inner_text() == 'Point Atkinson'

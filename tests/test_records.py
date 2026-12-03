@@ -5,13 +5,28 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from light_ids import assign_ids
-from records import Neighbours, distance, interpretation, key
+from records import Neighbours, distance, interpretation, key, strip, section_chart, signal_id
 
 
 class LightRecords(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = json.loads((Path(__file__).resolve().parents[1] / 'web/data/lights.json').read_text())['lights']
+
+    def test_timing_strip_requires_a_full_measured_cycle(self):
+        self.assertIn('flex:4', strip(dict(period=5, durations=[1,4])))
+        for times in (None, [2,2], [1,1,3], [0,5]):
+            self.assertEqual(strip(dict(period=5, durations=times)), '')
+
+    def test_chart_links_the_actual_members_and_uses_the_whole_section(self):
+        a, b, c = self.rows[:3]
+        html = section_chart({'Fl W 4s':[a,b], 'F R':[c]}, 3)
+        self.assertIn('66.6667%', html)
+        self.assertIn('2 of 3', html)
+        group = html.split(signal_id('Fl W 4s'))[1].split('</details>')[0]
+        for row in (a,b):
+            self.assertIn('../'+key(row)+'/', group)
+        self.assertNotIn('../'+key(c)+'/', group)
 
     def test_sorted_latitude_search_matches_brute_force(self):
         tree = Neighbours(self.rows)
