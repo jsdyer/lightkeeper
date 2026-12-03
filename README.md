@@ -8,6 +8,10 @@ Search a published identifier as LL881 or LL 881 to find Henry Island in the Atl
 
 Find Canadian light stations and buoys by name, light number, colour or area. Choose a record on the map or in the directory to read its published character, compare neighbouring signals, and share its permalink. Identify mode offers three signals with distinct light characteristics. Playback begins on request. The timeline stays readable while paused.
 
+## Play Harbour Lights
+
+[Harbour Lights in Lightkeeper](https://coolcode.ca/lightkeeper/play/) opens the FunApps game inside this site. Each round compares the player’s flashes with a documented signal and links to the matching light profile and Coast Guard section. The game and its pinned signal deck are maintained in [FunApps](https://github.com/jsdyer/funapps-ca/tree/main/standalone-games/harbour-lights). The ordinary Lightkeeper build copies the play page offline. The browser contacts FunApps when a visitor opens that page.
+
 ## Data and interpretation
 
 The first snapshot (November 18, 2026) indexes 6,494 positioned lights from all 66 sections of the Pacific, Atlantic, and Newfoundland and Labrador volumes of the [List of Lights, Buoys and Fog Signals](https://notmar.gc.ca/list-lights). This includes inland waters described by these volumes. The Arctic and Inland Waters volumes are outside the index. The original three volumes also contain unlit aids and rows without sufficient position or signal data. The app reports how many rows it omits. Browse by light number in each linked official section.

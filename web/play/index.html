@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play back Canadian coastal light signals and compare the length of every flash with the Coast Guard’s published timing.">
+  <title>Harbour Lights · Play with Lightkeeper records · CoolCode</title>
+  <link rel="canonical" href="https://coolcode.ca/lightkeeper/play/">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f1e7; color: #123b46; font: 1rem/1.5 system-ui,sans-serif; }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: .2rem solid currentColor; outline-offset: .15rem; }
+    header { background: #123b46; color: #fff; }
+    nav { max-width: 84rem; min-height: 3rem; margin: auto; padding: .5rem clamp(.7rem,3vw,2rem); display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+    nav a:first-child { font-weight: 750; }
+    nav a:last-child { margin-inline-start: auto; }
+    iframe { display: block; border: 0; width: 100%; height: 860px; }
+    [hidden] { display: none; }
+    .notes { border-top: 1px solid #a6b3a6; padding: 1.3rem max(5%,calc((100% - 73rem)/2)) 2rem; }
+    .notes h1 { margin: 0; font: 600 clamp(1.4rem,3vw,2rem)/1.3 Georgia,serif; }
+    .notes p { max-width: 70ch; margin: .7rem 0; }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Game navigation">
+    <a href="/">CoolCode</a><a href="../">Lightkeeper</a><a id="standalone" href="https://funapps.ca/play/harbour-lights/">Play on FunApps</a>
+  </nav></header>
+  <main>
+    <iframe id="game" title="Play Harbour Lights" referrerpolicy="no-referrer" hidden></iframe>
+    <noscript><p>Enable JavaScript to play Harbour Lights. The records below are available to read.</p></noscript>
+    <section class="notes">
+      <h1>The coastal signals behind Harbour Lights</h1>
+      <p>At Peggy’s Point, list number 487, the published cycle is a red flash lasting 1.5 seconds followed by 3.5 seconds of darkness. In the game, timing starts with your first press and ends when you release the final flash.</p>
+      <p><a href="../records/atl-487/">Inspect the Peggy’s Point light record</a> · <a href="https://notmar.gc.ca/publications/list-lights/atl/atl327-en.php#:~:text=Peggy%27s%20Point">Find LL 487 in the Canadian Coast Guard table</a></p>
+    </section>
+  </main>
+  <script>
+    const frame = document.getElementById('game');
+    const standalone = document.getElementById('standalone');
+    const url = new URL(standalone.href);
+    url.searchParams.set('embed', 'coolcode');
+    window.addEventListener('message', event => {
+      if (event.origin !== url.origin || event.source !== frame.contentWindow) return;
+      const message = event.data;
+      if (message?.type === 'funapps:game-height' && Number.isSafeInteger(message.height)
+          && message.height > 0 && message.height <= 20000) {
+        frame.style.height = message.height + 'px';
+      }
+    });
+    frame.src = url.href;
+    frame.hidden = false;
+  </script>
+</body>
+</html>

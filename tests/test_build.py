@@ -48,7 +48,10 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f'itemprop="license" href="{data["licence"]}"', dataset)
         self.assertIn('itemprop="contentUrl" href="./data/lights.json"', dataset)
         urls = [u.text for u in ElementTree.parse(output / "sitemap.xml").findall(".//{*}loc")]
-        self.assertEqual(len(urls), 1+len(data['lights'])+len({r['section'] for r in data['lights']}))
+        self.assertIn('https://coolcode.ca/lightkeeper/play/', urls)
+        self.assertIn('href="./play/"', page)
+        self.assertTrue((output/'play/index.html').is_file())
+        self.assertEqual(len(urls), 2+len(data['lights'])+len({r['section'] for r in data['lights']}))
         self.assertEqual(len(set(urls)), len(urls))
         sample = (output/'records/atl-487/index.html').read_text()
         self.assertIn('https://coolcode.ca/lightkeeper/records/atl-487/', sample)

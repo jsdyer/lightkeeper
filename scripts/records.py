@@ -177,7 +177,7 @@ def generate(stage,snapshot):
     sections=snapshot['sections']
     output=stage/'records'
     output.mkdir()
-    paths=[]
+    paths=['https://coolcode.ca/lightkeeper/play/']
     def write(route,page):
         folder=output/route
         folder.mkdir(exist_ok=True)
