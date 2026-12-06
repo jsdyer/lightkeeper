@@ -78,7 +78,11 @@ function detailCard(light) {
 
 function compare(){
   const other=data.lights.find(r=>r.id===$('near').value);
-  if(other) $('comparison').replaceChildren(detailCard(selected),detailCard(other));
+  const link=$('pair-link');
+  link.hidden=!other;
+  if(!other) { $('comparison').replaceChildren(); return; }
+  link.href='#'+new URLSearchParams({light:selected.id,view:'compare',compare:other.id});
+  $('comparison').replaceChildren(detailCard(selected),detailCard(other));
 }
 
 function showSignal(){
@@ -202,7 +206,11 @@ async function open(){
   $('dates').textContent=(data.retrieved ? 'Index retrieved '+data.retrieved : 'Retrieval date unrecorded')+'. Covers '+Object.keys(data.sections).length+' sections. '+data.omitted+' source rows lack a usable characteristic, position or identifier and are excluded.';
   $('show-signal').onclick=showSignal;
   $('query').oninput=()=>filter(true);$('coast').onchange=()=>{filter(true);exercise();};
-  $('near').onchange=compare;$('more').onclick=()=>{limit+=35;records();};$('new').onclick=exercise;
+  $('near').onchange=()=>{
+    compare();
+    if(!$('pair-link').hidden) history.replaceState(null,'',$('pair-link').hash);
+  };
+  $('more').onclick=()=>{limit+=35;records();};$('new').onclick=exercise;
   window.addEventListener('hashchange',()=>{
     const params=new URLSearchParams(location.hash.slice(1));
     const light=data.lights.find(r=>r.id===params.get('light'));

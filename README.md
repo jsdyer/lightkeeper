@@ -1,7 +1,7 @@
 # Lightkeeper
 
 <!-- coolcode:guide -->
-Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or the map with the light already selected.
+Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison.
 <!-- /coolcode:guide -->
 
 [Open Lightkeeper](https://coolcode.ca/lightkeeper/) · [CoolCode catalogue](https://coolcode.ca/)

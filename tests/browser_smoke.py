@@ -75,6 +75,20 @@ def main():
                 pair.click()
                 page.locator('#near option:checked').wait_for(state='attached')
                 assert page.evaluate("document.querySelector('#near').value === new URLSearchParams(location.hash.slice(1)).get('compare')")
+                page.locator('#near').select_option(index=1)
+                other = page.locator('#near').input_value()
+                assert page.locator('#pair-link').evaluate('a => a.href') == page.url
+                page.reload()
+                page.wait_for_function("id => document.querySelector('#near').value === id", arg=other)
+                for key, title in [('pac-302','International Boundary light A'),('pac-576-d-4','Allan Rocks light and whistle buoy N33')]:
+                    page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/records/{key}/')
+                    assert page.locator('h1').inner_text() == title
+                    assert '1 seconds' not in page.locator('.record-signal').inner_text()
+                    assert 'mlat=' in page.locator('.position-link a').get_attribute('href')
+                    page.get_by_role('link',name='Locate on the map').click()
+                    page.wait_for_function("name => document.querySelector('#map-light').textContent === name",arg=title)
+                    page.locator('#profile').click()
+                    assert page.url.endswith('/records/'+key+'/')
                 js_off=browser.new_context(java_script_enabled=False,viewport={'width':360,'height':800})
                 static=js_off.new_page()
                 static.goto(f'http://127.0.0.1:{server.server_port}/example-tool/')
