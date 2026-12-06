@@ -1,13 +1,14 @@
 {
   "id": "lightkeeper",
   "title": "Lightkeeper",
-  "description": "Explore Canadian coastal lights, play their published signals and compare nearby aids. Calculate Coast Guard navigation fees for visiting cruise ships.",
+  "description": "Find out what lighthouse keepers do today, play Canadian coastal signals, compare nearby lights and calculate Coast Guard fees for visiting cruise ships.",
   "category": "places",
   "tags": [
     "British Columbia",
     "Nova Scotia",
     "Atlantic Canada",
     "lighthouses",
+    "lighthouse keepers",
     "buoys",
     "Coast Guard",
     "signals",
@@ -26,7 +27,7 @@
   },
   "result_directory": {
     "path": "records/",
-    "additional_paths": ["navigation-fees/"],
+    "additional_paths": ["navigation-fees/", "keepers/"],
     "title": "Canadian light signals and nearby stations by Coast Guard section"
   },
   "dataset": {

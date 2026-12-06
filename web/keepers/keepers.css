@@ -1,0 +1,25 @@
+.records-page main{max-width:760px}
+.records-page h1{font-family:Georgia,serif;margin:.3em 0;letter-spacing:-.035em}
+.lead{font-size:1.18rem}
+.jump{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;font-weight:650}
+details{border-top:1px solid var(--line)}
+summary{padding:.8rem .2rem;cursor:pointer;font-weight:650}
+summary:focus-visible{outline:3px solid #bb680b}
+details p{margin:.1rem .4rem 1rem}
+figure,.note,.clock{margin:1.3rem 0;padding:clamp(1rem,4vw,1.7rem)}
+figure{background:#e0ece8}
+figcaption{font-weight:700}
+.province{display:flex;justify-content:space-between;gap:1rem;margin-top:.8rem}
+.bar{height:.55rem;background:#14716e;width:var(--share);margin-top:.25rem}
+.note{border-left:4px solid #be8229;background:#fff9e9}
+.clock{background:#113949;color:#fff;border-radius:.4rem}
+.records-page .clock h2{margin-top:0;color:var(--gold)}
+.clock a{color:white;font-weight:bold}
+.sample{margin:1.25rem 0;line-height:1.55}
+.strip{position:relative;height:1.45rem;margin:.45rem 0;background:linear-gradient(to right,#fff 2%,#041822 2%);outline:1px solid #88a9b5}
+.strip.red{background:linear-gradient(to right,#ff685e 30%,#041822 30%)}
+.scrub .strip:after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--cursor);width:2px;background:#ffce4f;outline:1px solid #112d3b}
+#time{accent-color:#ffce4f;margin:.35rem 0;padding:0;min-height:40px}
+#reading{display:block;line-height:1.55;color:var(--gold);font-weight:650;font-variant-numeric:tabular-nums}
+.clock p:last-child{font-size:.91rem;margin-bottom:0}
+:target{scroll-margin-top:1.5rem}

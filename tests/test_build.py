@@ -52,8 +52,17 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./play/"', page)
         self.assertTrue((output/'play/index.html').is_file())
         self.assertIn('https://coolcode.ca/lightkeeper/navigation-fees/',urls)
-        self.assertEqual(len(urls), 3+len(data['lights'])+len({r['section'] for r in data['lights']}))
+        self.assertIn('https://coolcode.ca/lightkeeper/keepers/',urls)
+        self.assertEqual(len(urls), 4+len(data['lights'])+len({r['section'] for r in data['lights']}))
         self.assertEqual(len(set(urls)), len(urls))
+        # These are the published examples illustrated in the keeper guide.
+        lights = {light['id']: light for light in data['lights']}
+        self.assertEqual(lights['pac-180']['durations'], [0.1, 4.9])
+        self.assertEqual(lights['atl-487']['durations'], [1.5, 3.5])
+        guide = (output/'keepers/index.html').read_text()
+        for key in ('pac-180', 'pac-178', 'atl-487', 'atl-486'):
+            self.assertIn(f'../records/{key}/', guide)
+            self.assertTrue((output/'records'/key/'index.html').is_file())
         sample = (output/'records/atl-487/index.html').read_text()
         self.assertIn('https://coolcode.ca/lightkeeper/records/atl-487/', sample)
         self.assertIn('Lit 1.5 s · Dark 3.5 s', sample)

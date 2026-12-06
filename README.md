@@ -68,3 +68,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+### Keepers today
+
+The [staffing guide](https://coolcode.ca/lightkeeper/keepers/) is an editorial snapshot in `web/keepers/`. When reviewing it, check the Coast Guard overview against site announcements and the DFO briefing linked there. Record the review date. A staffed station count is a count of sites. Never infer staffing from the List of Lights or from the existence of a heritage tower.
+
+Check both example profiles after source changes. The static bars and the slider use tenths of a second from the start of each five-second cycle. The comparison deliberately aligns both starts and works without autoplay. Update the text, bar widths, tick thresholds and browser assertions together if the published patterns change. Run the usual offline build and tests above before publishing to main.

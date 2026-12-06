@@ -128,6 +128,22 @@ def main():
                 js_off.close()
                 for width in [320,1200]:
                     page.set_viewport_size(dict(width=width,height=850))
+                    page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/')
+                    page.get_by_role('link', name='Does Canada still have lighthouse keepers?').click()
+                    page.locator('summary').first.press('Enter')
+                    assert page.locator('details[open]').count() == 1
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    slider = page.locator('#time')
+                    slider.press('Home')
+                    assert page.inner_text('#reading').count('is lit') == 2
+                    slider.press('ArrowRight')
+                    assert 'Carmanah Point is dark · Peggy’s Point is lit' in page.inner_text('#reading')
+                    slider.press('End')
+                    assert page.inner_text('#reading').count('is dark') == 2
+                    page.get_by_role('link', name='Carmanah Point, B.C.').click()
+                    assert page.locator('h1').inner_text() == 'Carmanah Point'
+                    page.get_by_role('link', name='Keepers today').click()
+                    assert page.url.endswith('/keepers/')
                     check_fees(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
 
                 assert not errors, errors
