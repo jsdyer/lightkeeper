@@ -99,7 +99,7 @@ def htmlpage(route,title,summary,body):
     canonical = BASE + route
     return f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} · Lightkeeper</title><meta name="description" content="{escape(summary,quote=True)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(summary,quote=True)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="article"><link rel="icon" href="{root}beacon.svg"><link rel="canonical" href="{canonical}"><link rel="stylesheet" href="{root}style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
-<body class="records-page" data-tool="lightkeeper"><header><nav aria-label="Site"><a href="{root}"><img src="{root}beacon.svg" width="34" height="34" alt=""> Lightkeeper</a><a href="{root}records/">Light directory</a></nav></header><main>{body}</main><footer><p><a href="https://coolcode.ca/">CoolCode.ca</a> · <a href="{root}#sources">Sources</a></p><details class="credits"><summary>Coast Guard attribution</summary><p>Contains information published by the Canadian Coast Guard and Department of Fisheries and Oceans licensed under the <a href="https://www.canada.ca/en/canadian-coast-guard/corporate/publications/open-information-licence.html">Canadian Coast Guard Open Information Licence</a>. This Information is available in its original format for free download on the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast Guard website</a> and the <a href="https://notmar.gc.ca/">Monthly Edition of the Notices to Mariners (NOTMAR) website</a>.</p></details></footer></body></html>'''
+<body class="records-page" data-tool="lightkeeper"><header><nav aria-label="Site"><a href="{root}"><img src="{root}beacon.svg" width="34" height="34" alt=""> Lightkeeper</a><a href="{root}records/">Light directory</a><a href="{root}navigation-fees/">Ship fees</a></nav></header><main>{body}</main><footer><p><a href="https://coolcode.ca/">CoolCode.ca</a> · <a href="{root}#sources">Sources</a></p><details class="credits"><summary>Coast Guard attribution</summary><p>Contains information published by the Canadian Coast Guard and Department of Fisheries and Oceans licensed under the <a href="https://www.canada.ca/en/canadian-coast-guard/corporate/publications/open-information-licence.html">Canadian Coast Guard Open Information Licence</a>. This Information is available in its original format for free download on the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast Guard website</a> and the <a href="https://notmar.gc.ca/">Monthly Edition of the Notices to Mariners (NOTMAR) website</a>.</p></details></footer></body></html>'''
 
 
 def section_key(code):
@@ -222,7 +222,7 @@ def generate(stage,snapshot):
     sections=snapshot['sections']
     output=stage/'records'
     output.mkdir()
-    paths=['https://coolcode.ca/lightkeeper/play/']
+    paths=['https://coolcode.ca/lightkeeper/play/','https://coolcode.ca/lightkeeper/navigation-fees/']
     def write(route,page):
         folder=output/route
         folder.mkdir(exist_ok=True)

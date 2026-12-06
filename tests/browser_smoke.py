@@ -16,6 +16,31 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_fees(page,base):
+    page.goto(base+'records/atl-487/')
+    page.get_by_role('link',name='Ship fees',exact=True).click()
+    page.wait_for_selector('#answer .coast')
+    assert '$5,543.13' in page.inner_text('#answer')
+    assert '$19,441.75' in page.inner_text('#answer')
+    page.click('[data-n="13"]')
+    assert page.locator('.coast .paid').count()==15
+    page.fill('#gt','500')
+    assert 'Optional annual rate' in page.inner_text('#answer')
+    page.goto(page.locator('#share').get_attribute('href'))
+    page.reload()
+    page.wait_for_selector('#answer .coast')
+    assert page.input_value('#gt')=='500'
+    assert page.input_value('#visits')=='13'
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.fill('#gt','101')
+    assert page.is_hidden('#share')
+    page.click('[data-gt="22510"]')
+    assert '$5,543.13' in page.inner_text('#answer')
+    page.get_by_role('link',name='Play Point Atkinson in B.C.').click()
+    assert page.locator('h1').inner_text()=='Point Atkinson'
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -98,7 +123,13 @@ def main():
                 static.locator('.record-list li > a').first.click()
                 assert static.locator('h1').inner_text() != "Peggy's Point"
                 assert static.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                static.get_by_role('link',name='Ship fees',exact=True).click()
+                assert '$5,543.13' in static.inner_text('#rates')
                 js_off.close()
+                for width in [320,1200]:
+                    page.set_viewport_size(dict(width=width,height=850))
+                    check_fees(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
+
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, station lookup, timing, comparison, identify mode and mobile layout")

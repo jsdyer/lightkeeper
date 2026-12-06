@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do ships pay for Canadian lighthouses? Coast Guard navigation fees · Lightkeeper</title>
+<meta name="description" content="Price a foreign cruise ship’s Canadian Coast Guard navigation fee. See why a fourth eastern port call can add $0 and compare the West Coast entry rule.">
+<link rel="canonical" href="https://coolcode.ca/lightkeeper/navigation-fees/">
+<meta property="og:title" content="Do ships pay for Canadian lighthouses?">
+<meta property="og:description" content="Try the three-arrival rule for eastern ports and the twelve-entry limit on the West Coast.">
+<meta property="og:url" content="https://coolcode.ca/lightkeeper/navigation-fees/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../beacon.svg"><link rel="stylesheet" href="fees.css">
+<script type="module" src="fees.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool="lightkeeper">
+<nav><a href="../"><img src="../beacon.svg" width="40" height="40" alt="">Lightkeeper</a><a href="../records/">Explore lights</a><a href="#rates">2026 rates</a></nav>
+<main><p class="tag">Canadian Coast Guard · Marine navigation services</p>
+<h1>Do ships pay for Canadian lighthouses?</h1>
+<p class="lead">Commercial ships help pay for navigation aids, marine communications and traffic services. Passing a lighthouse costs nothing extra. For a visiting cruise ship in eastern Canada, the fourth port arrival in 30 days can also add <strong>$0</strong>.</p>
+<p id="expired" hidden>The 2026 rate period has ended. Use these examples for history and check the current Coast Guard schedule below.</p>
+<section id="calculator" hidden>
+<h2>Send the same ship to either coast</h2>
+<p>Try two separate trips with a foreign cruise ship. Give each trip the same number of visits, all inside one 30-day period in 2026. Assume no earlier visits this year.</p>
+<div class="inputs"><label>Ship size in gross tonnage (GT)<input type="number" min="10" max="300000" step="10" id="gt" value="100000"></label>
+<label>Visits on each trip · <output id="count" for="visits">5</output><input type="range" min="1" max="16" step="1" id="visits" value="5"></label></div>
+<div class="presets" role="group" aria-label="Try a ship and visit count">
+<button data-gt="100000" data-n="5">Five visits</button><button data-gt="22500" data-n="3">At 22,500 GT</button><button data-gt="22510" data-n="3">Just over</button><button data-gt="100000" data-n="13">Thirteenth visit</button></div>
+<p id="legend"><strong>Solid ship</strong> · fee charged &nbsp; <strong>Outline</strong> · cap reached</p>
+<div id="answer" aria-live="polite" aria-atomic="true"></div>
+<a id="share">Link to this example</a>
+</section>
+<section id="rates"><h2>How much does a 100,000 GT cruise ship pay?</h2>
+<p>For five arrivals at eastern Canadian ports within 30 days, three charges of $1,847.71 come to <strong>$5,543.13</strong>. On a separate western trip, five entries into Canadian regional waters cost <strong>$19,441.75</strong> before tax. Visiting two B.C. ports without leaving those waters can still be just one entry.</p>
+<div class="pair"><article><h3>East · Count port arrivals</h3>
+<p>Charge at most three in any 30 days. The 2026 amount per arrival depends on ship size.</p>
+<dl><dt>Through 150 GT</dt><dd>$369.54</dd><dt>Over 150 through 22,500 GT</dt><dd>$615.90</dd><dt>Over 22,500 GT</dt><dd>$1,847.71</dd></dl>
+<p>Crossing the upper threshold adds $1,231.81 per billed arrival.</p>
+<a href="../records/atl-487/">Play Peggy’s Point in Nova Scotia</a></article>
+<article><h3>West · Count entries into regional waters</h3>
+<p>Each entry costs $788.35 plus $0.031 times GT. The maximum is twelve charges per calendar year. The count starts again in January.</p>
+<p>Below 1,000 GT the operator can instead elect an annual rate of $369.54 plus $11.69 times GT. The calculator shows that alternative separately.</p>
+<a href="../records/pac-386/">Play Point Atkinson in B.C.</a></article></div>
+<h2>Who pays nothing under this fee?</h2>
+<p>Examples include pleasure craft, fishing vessels and ships passing through Canadian waters without a Canadian port stop. Other exemptions include certain northern services. The fee does not tell us what it costs to maintain an individual light.</p>
+<p>These examples cover an otherwise chargeable foreign passenger ship with overnight accommodation and no coasting trade licence. GT measures enclosed ship size, not cargo weight. The slider illustrates counts rather than sailing schedules. Use multiples of 10 GT for exact cents.</p>
+<p>All amounts are Canadian dollars before taxes, exemptions and remissions. Harbour charges, icebreaking and pilots are separate. Compare <a href="/portwindow/cruise-ship-pilotage-fees/">Atlantic pilot fees</a> or <a href="/harbournow/pilotage-fees/">B.C. pilot fees</a>.</p>
+</section>
+<footer>Reviewed 6 December 2026. Rates apply January through December 2026 and can change each January. Check <a href="https://www.canada.ca/en/canadian-coast-guard/services/navigation/marine-service-fees/marine-navigation-services-fees.html">Coast Guard rates and exemptions</a> before budgeting. The <a href="https://gazette.gc.ca/rp-pr/p1/2019/2019-06-15/html/notice-avis-eng.html">Canada Gazette schedule, sections 4, 7 and 10</a>, explains the counting rules using older amounts. This example is independent of the light directory refresh.</footer>
+</main></body></html>

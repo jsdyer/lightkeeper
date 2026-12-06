@@ -1,7 +1,7 @@
 # Lightkeeper
 
 <!-- coolcode:guide -->
-Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison.
+Compare Coast Guard fees for a foreign cruise ship on two coasts. Add visits to see when the next arrival adds nothing to the bill. Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison.
 <!-- /coolcode:guide -->
 
 [Open Lightkeeper](https://coolcode.ca/lightkeeper/) · [CoolCode catalogue](https://coolcode.ca/)
@@ -19,6 +19,12 @@ The first snapshot (November 18, 2026) indexes 6,494 positioned lights from all 
 When source remarks give a complete sequence, the app displays the flash and eclipse durations. For example, the November 2026 snapshot lists a 1.5-second red flash and 3.5-second eclipse at Peggy's Point. The Point Atkinson entry lists two 0.25-second flashes in a five-second cycle. Isophase intervals are equal by definition. Schematic timelines are labelled, show the reported period, and illustrate the widths of the pulses when durations are absent. Complex and sector entries retain the source notation. Distances are approximate great-circle distances between published positions. Looking at a coast samples markers when more than 650 are in view; all matching records remain available in the directory. The point layer and station directory load independently of background tiles.
 
 Use official current charts, publications, and notices for navigation. This independent educational application does not replace them.
+
+## Marine navigation fees
+
+[Compare 2026 cruise ship charges](https://coolcode.ca/lightkeeper/navigation-fees/). Both examples are independent. The East counts each Canadian port arrival, the West counts each entry into regional waters. All calls fall in one 30-day window within 2026, with no previous entries or chargeable arrivals. Shared links carry gross tonnage and count. Calculations run locally.
+
+Review the linked Coast Guard schedule each January. The calculator labels expired years. The twice-monthly light refresh checks key amounts and the rate year and raises a workflow warning on change or retrieval failure. Separately verify conditions in the Gazette, update the source checks, rates, copy, examples, expiry, tests and linked quiz, then rebuild. The public page retains the dated edition until review.
 
 ## Published light profiles
 
