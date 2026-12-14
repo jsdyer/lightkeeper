@@ -1,4 +1,4 @@
-import {challenge,colours,distance,family,nearest,phaseAt,search,segments,signature} from './model.mjs';
+import {timeStrip,challenge,colours,distance,family,nearest,phaseAt,search,segments,signature} from './model.mjs';
 const $ = id => document.getElementById(id);
 const make = (tag, value, className) => {
   const node=document.createElement(tag);
@@ -71,15 +71,87 @@ function profileLink(light) {
 function detailCard(light) {
   const card=make('article');
   card.append(make('h3',light.name),make('p',signature(light)+' · '+(colours[light.colour]||light.colour)));
-  renderSignal(card,light,false);
+  if(!timeStrip(light,15)) renderSignal(card,light,false);
   const link=make('a','Read '+light.name+' profile'); link.href=profileLink(light); card.append(link);
+  if(light.id==='atl-487' && light.lat===44.491778 && light.lon===-63.918667){
+    const photo=make('a','Plan a photo at Peggy’s Point →');
+    photo.href='https://coolcode.ca/tide-and-dark/?mode=day&photo_place=peggys-cove';
+    photo.id='photo-window';
+    const note=make('p');note.append(photo);
+    card.append(note,make('small','Tide & Dark uses the lighthouse for sunlight and Halifax for regional tides.'));
+  }
   return card;
+}
+
+function ruler(lights) {
+  const box=$('time-ruler');
+  box.replaceChildren();
+  const windowSelect=make('select');
+  for(const n of [5,15,30])windowSelect.add(new Option(n+' seconds',n,false,n===15));
+  const duration=make('label','Show '); duration.append(windowSelect);
+  const header=make('div',null,'time-head');
+  header.append(make('h3','How often does each light flash?'),duration);
+  const rows=make('div'), status=make('output');
+  const cursor=make('input');cursor.type='range';cursor.min=0;cursor.step=.1;cursor.value=0;
+  cursor.setAttribute('aria-label','Check both lights at this elapsed time');
+  const help=make('p','Both patterns start at zero for comparison. The real lights may start at different times.','note');
+  box.append(header,help,rows,cursor,status);
+  function draw(){
+    const seconds=Number(windowSelect.value);
+    rows.replaceChildren();
+    cursor.max=seconds-.1;
+    const strips=[];
+    for(const light of lights){
+      const spans=timeStrip(light,seconds);
+      const title=make('p',null,'strip-label');
+      title.append(make('strong',light.name));
+      rows.append(title);
+      if(!spans){
+        title.append(' · No exact timing available.');
+        continue;
+      }
+      const count=spans.filter(s=>s.on).length;
+      const p=segments(light);
+      const note=p.fixed?'Steady light':count+(count===1?' flash starts':' flashes start')+' in '+seconds+' s';
+      title.append(' · '+note);
+      const bar=make('div',null,'strip-bar');bar.setAttribute('aria-hidden','true');
+      for(const span of spans){
+        if(!span.on)continue;
+        const mark=make('i');
+        mark.style.left=100*span.start/seconds+'%'; mark.style.width=100*(span.end-span.start)/seconds+'%';
+        mark.style.background=swatches[light.colour];bar.append(mark);
+      }
+      const needle=make('b');bar.append(needle);
+      rows.append(bar);
+      if(!p.fixed) rows.append(make('small',p.bars.map((s,i)=>(i%2?'Dark ':'Lit ')+s+' s').join(' · ')+' · repeats every '+light.period+' s'));
+      strips.push({light,spans,needle});
+    }
+    status.hidden=cursor.hidden=help.hidden=!strips.length;
+    if(!strips.length)return;
+    const ticks=make('div',null,'strip-ticks');
+    for(let i=0;i<=5;i++)ticks.append(make('span',(seconds*i/5)+(i===5?' s':'')));
+    rows.append(ticks);
+    function update(){
+      const t=Number(cursor.value);
+      const states=strips.map(({light,spans,needle})=>{
+        needle.style.left=100*t/seconds+'%';
+        const span=spans.find(s=>s.end>t);
+        return light.name+' '+(span.on?'lit':'dark');
+      });
+      status.textContent='At '+t.toFixed(1)+' s · '+states.join(' · ');
+      cursor.setAttribute('aria-valuetext',status.textContent);
+    }
+    cursor.oninput=update;
+    update();
+  }
+  windowSelect.onchange=draw;draw();
 }
 
 function compare(){
   const other=data.lights.find(r=>r.id===$('near').value);
   const link=$('pair-link');
   link.hidden=!other;
+  ruler(other?[selected,other]:[selected]);
   if(!other) { $('comparison').replaceChildren(); return; }
   link.href='#'+new URLSearchParams({light:selected.id,view:'compare',compare:other.id});
   $('comparison').replaceChildren(detailCard(selected),detailCard(other));

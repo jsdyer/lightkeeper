@@ -80,3 +80,22 @@ export function challenge(records,random=Math.random) {
   }
   return choices.length===3 ? {choices,target:choices[Math.floor(random()*choices.length)]} : null;
 }
+
+// Lay complete and partial cycles on one clock. Only use documented intervals.
+export function timeStrip(light,seconds) {
+  const p=segments(light);
+  if(![5,15,30].includes(seconds)) return null;
+  if(p.fixed) return [{start:0,end:seconds,on:true}];
+  if(!p.exact || !p.bars.length || p.bars.some(s=>!Number.isFinite(s)||s<=0)) return null;
+  const cycle=p.bars.reduce((a,b)=>a+b,0);
+  if(!Number.isFinite(light.period)||Math.abs(cycle-light.period)>0.0001) return null;
+  const spans=[];
+  let start=0;
+  for(let i=0;start<seconds;i++){
+    if(i>=1500) return null;
+    const end=Math.min(seconds,Number((start+p.bars[i%p.bars.length]).toFixed(6)));
+    spans.push({start,end,on:(i%p.bars.length)%2===0});
+    start=end;
+  }
+  return spans;
+}

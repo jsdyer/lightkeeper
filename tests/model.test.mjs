@@ -34,3 +34,15 @@ test('a prefixed light number is exact and can be combined with a volume or name
   assert.deepEqual(ids('LL 881.1'), ['atl-881.1']);
   assert.deepEqual(ids('LL881', 'Pacific'), []);
 });
+
+import {timeStrip} from '../web/model.mjs';
+test('an exact common scale counts flash starts and excludes its right boundary',()=>{
+  const point=data.lights.find(x=>x.id==='atl-487'), wharf=data.lights.find(x=>x.id==='atl-486');
+  assert.deepEqual(timeStrip(point,5),[{start:0,end:1.5,on:true},{start:1.5,end:5,on:false}]);
+  assert.deepEqual([point,wharf].map(x=>timeStrip(x,15).filter(i=>i.on).length),[3,5]);
+  assert.equal(timeStrip({...point,period:7},15),null);
+  assert.equal(timeStrip({...point,durations:null},15),null);
+  assert.equal(timeStrip({...point,colour:'WR'},5),null);
+  assert.equal(timeStrip({colour:'W',rhythm:'Iso',period:4},5).at(-1).end,5);
+  assert.deepEqual(timeStrip({colour:'W',rhythm:'F'},30),[{start:0,end:30,on:true}]);
+});

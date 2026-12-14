@@ -1,12 +1,18 @@
 # Lightkeeper
 
 <!-- coolcode:guide -->
+Compare Peggy’s Point with Peggy’s Cove Wharf on one clock. In 15 seconds three red flashes start at the Point and five green ones at the wharf. Drag the time marker to check both lights. Open Tide & Dark from the Point to plan a photograph using the same coordinates. Halifax supplies the regional tide reference.
+
 Compare Coast Guard fees for a foreign cruise ship on two coasts. Add visits to see when the next arrival adds nothing to the bill. Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison.
 <!-- /coolcode:guide -->
 
 [Open Lightkeeper](https://coolcode.ca/lightkeeper/) · [CoolCode catalogue](https://coolcode.ca/)
 
 Find Canadian light stations and buoys by name, light number, colour or area. Choose a record on the map or in the directory to read its published character, compare neighbouring signals, and share its permalink. Identify mode offers three signals with distinct light characteristics. Playback begins on request. The timeline stays readable while paused.
+
+## Read two rhythms together
+
+[Compare both Peggy’s Cove lights](https://coolcode.ca/lightkeeper/#light=atl-487&view=compare&compare=atl-486). Each row starts at the beginning of a lit interval. The clock counts flash starts from zero up to, excluding, the end time. Only continuous lights, published interval sequences matching the period, and equal isophase intervals qualify. Other records retain their separate labelled illustrations or official notation. The two clocks are aligned for learning and cannot establish synchronization or navigation timing.
 
 ## Play Harbour Lights
 

@@ -61,6 +61,11 @@ def main():
                 page.get_by_role("button", name="See signal").click()
                 assert page.locator("#name").evaluate("el => el === document.activeElement")
                 assert "1.5 s" in page.locator("#preview").inner_text()
+                assert "5 flashes start" in page.locator("#time-ruler").inner_text()
+                page.locator("#time-ruler input").fill("1.2")
+                assert "Point lit" in page.locator("#time-ruler output").inner_text()
+                assert "Wharf dark" in page.locator("#time-ruler output").inner_text()
+                assert "photo_place=peggys-cove" in page.locator("#photo-window").get_attribute("href")
                 page.locator("#preview button").click()
                 assert page.locator("#preview button").inner_text() == "Pause signal"
                 page.locator("#query").fill("Point Atkinson")
