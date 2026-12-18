@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare historic Atlantic Canadian light signals · Lightkeeper</title>
+<meta name="description" content="Look up historical names and compare signals, focal heights and ranges across Canadian Coast Guard Atlantic List of Lights editions from 2009 and 2023–26.">
+<link rel="canonical" href="https://coolcode.ca/lightkeeper/history/">
+<link rel="icon" href="../beacon.svg">
+<link rel="stylesheet" href="history.css">
+<script type="module" src="history.mjs"></script>
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool="lightkeeper">
+<header><nav><a href="../"><img src="../beacon.svg" width="34" height="34" alt="">Lightkeeper</a>
+<a href="../records/">Light profiles</a><a href="#sources">Sources</a><a href="https://coolcode.ca/">CoolCode</a></nav></header>
+<main>
+<p class="warning">Historical excerpts · Never use for navigation</p>
+<h1>Atlantic lights through time</h1>
+<p class="intro">The 2009 list describes a steady green light at Peggy’s Cove Wharf. The August 2023 edition lists a green flash every three seconds. What else differs between the printed editions?</p>
+<p class="small">No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+<p id="status" role="status">The comparison uses JavaScript. The source notes and downloads are available below.</p>
+<section id="workbench" aria-label="Compare published light records" hidden>
+  <div class="controls">
+    <label>Place, LL or international number<input type="search" autocomplete="off" id="query" placeholder="Sambro, LL 507 or H3632"></label>
+    <label>Compare by<select id="filter"><option value="any">All listings</option><option value="scan">In the 2009 selection</option><option value="signal">Different signals</option><option value="nameChange">Different names</option><option value="height">Different height entries</option><option value="range">Different range entries</option></select></label>
+    <label>Choose a listing<select id="lights"></select></label>
+  </div>
+  <div class="search-foot"><span role="status" id="matches"></span><button type="button" id="reset">Clear search</button></div>
+  <div class="samples"><button type="button" data-ll="486">Peggy’s Cove Wharf</button><button type="button" data-ll="545">Devils Island</button><button type="button" data-ll="507">Sambro</button><button type="button" data-ll="523">Mars Rock</button><button type="button" data-ll="98.8">Saint John</button></div>
+  <p id="notice" role="status" hidden></p>
+  <div id="comparison">
+    <div class="head"><div><p class="tag" id="number"></p><h2 id="name"></h2></div>
+      <a id="profile" hidden>Separate snapshot profile →</a></div>
+    <div class="pair"><article id="start"><label>Earlier listing<select id="from"></select></label><div></div></article>
+      <article id="end"><label>Later listing<select id="to"></select></label><div></div></article></div>
+    <div class="summary"><p id="differences" role="status"></p><p id="limits"></p></div>
+    <p class="small">Compare entries under the same Atlantic list number. A new value may reflect a correction, a new label or a physical change. A dash means the field is unavailable or does not apply.</p>
+    <div class="actions"><button type="button" id="share">Copy comparison link</button>
+    <button type="button" id="save">Download this LL number (CSV)</button>
+    <span id="feedback" role="status"></span></div>
+    <input id="manual" readonly hidden aria-label="Comparison link">
+    <h3 id="run-label">How the listings compare over time</h3>
+    <p class="small">Each line groups matching entries in consecutive editions. A gap breaks the group. Choose the first line to compare its endpoints, or a later line to compare its first entry with the preceding listing.</p>
+    <div id="runs"></div>
+    <details id="timeline"><summary id="timeline-title"></summary>
+      <p class="small">Page numbers count from the PDF cover. If Canada’s archive displays an introduction first, continue to the publication and go to the indicated PDF page.</p>
+      <ol id="observations"></ol>
+    </details>
+  </div>
+</section>
+<section id="sources">
+<h2>Reading the historical record</h2>
+<p>The <a href="https://www.publications.gc.ca/site/eng/9.507432/publication.html">Atlantic Coast publication archive</a> includes 33 English PDFs in this December 18, 2026 review. It covers buoys and other lights as well as lighthouses. Other volumes are outside this comparison.</p>
+<ul>
+<li>The 2001 and 2013 files contain introductory pages only. They supply reference material and no station observations.</li>
+<li>The 2009 scan is corrected through May 2009. We transcribed and checked 13 selected entries against the page images. There is a long gap before the monthly sequence.</li>
+<li>Thirty monthly editions run from August 2023 to January 2026. Their section correction dates can be earlier. A revised January 2026 layout made more names readable. Changes in the number of indexed entries cannot establish how many lights were added or removed.</li>
+</ul>
+<p>We kept named rows with a single readable light characteristic. We omitted shared name cells, complex or unreadable entries and conflicting list numbers within an edition. For example, two rows use LL 110 on page 35 of the January 2026 PDF, so we skipped both. A missing entry never establishes that a light was discontinued.</p>
+<p>Search includes earlier names. Printed line breaks, punctuation and editorial changes can affect names. The height and range filters include differences in missing values. The comparison groups records by the exact printed Atlantic number. A repeated number does not guarantee the same equipment or position. The separate snapshot profile link requires a matching name and number, with no duplicate in the newer snapshot.</p>
+<p>Focal height measures the elevation of the light above a water reference level. The tower itself can have a different height. Nominal range is a standardized measure in nautical miles. Actual visibility varies. <a href="https://publications.gc.ca/collections/collection_2026/mpo-dfo/Fs151-9-2026-1-eng.pdf#page=14">Read the January 2026 column guide on PDF pages 14–17</a>.</p>
+<details id="editions" hidden><summary>All 33 PDFs, original column guides and coverage counts</summary><ol id="directory"></ol></details>
+<p><a href="./atlantic.json" download>Historical data and page references (JSON)</a> · <a href="https://github.com/jsdyer/lightkeeper/blob/main/scripts/import_history.py">Import method</a> · <a href="https://notmar.gc.ca/list-lights">Coast Guard publications</a></p>
+<p class="small">Search and filtering stay in your browser. Shared links contain only the list number and selected editions. CoolCode is an independent educational project. This archive is incomplete and unsuitable for navigation.</p>
+<p class="small">Contains information published by the Canadian Coast Guard and Department of Fisheries and Oceans licensed under the <a href="https://www.canada.ca/en/canadian-coast-guard/corporate/publications/open-information-licence.html">Canadian Coast Guard Open Information Licence</a>. This Information is available in its original format for free download on the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast Guard website</a> and the <a href="https://notmar.gc.ca/">Monthly Edition of the Notices to Mariners (NOTMAR) website</a>.</p>
+</section>
+</main>
+</body></html>

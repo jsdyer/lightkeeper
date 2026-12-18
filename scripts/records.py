@@ -1,4 +1,6 @@
 """Build stable, offline light profiles and find exact nearest neighbours by published position."""
+import json
+from history_checks import validate as validate_history, matched_profiles
 from bisect import bisect_left
 from collections import defaultdict
 from datetime import datetime
@@ -154,7 +156,7 @@ def section_chart(groups, total):
             + ''.join(bars) + '</section>')
 
 
-def profile(light,section,retrieved,near,matching,section_matches,section_total):
+def profile(light,section,retrieved,near,matching,section_matches,section_total,has_history=False):
     name=escape(light['name'])
     num=escape(light['number'])
     chars=escape(signature(light))
@@ -196,7 +198,8 @@ def profile(light,section,retrieved,near,matching,section_matches,section_total)
         same=f'<h2>Closest light with the same listed signal</h2><p>{reason}</p><ul class="record-list">'+neighbour(matching[0])+'</ul>'
     section_url=escape(section['url'],quote=True)
     check=f' Snapshot retrieved <time datetime="{retrieved}">{retrieved}</time>.' if retrieved else ' The snapshot has no recorded retrieval date.'
-    context = ''
+    context = (f'<h2>Earlier Atlantic editions</h2><p><a href="../../history/#ll={num}">Compare historical listings for LL {num}</a>. '
+               'The archive ends in January 2026. Never use historical listings for navigation.</p>' if has_history else '')
     if light['id']=='pac-387.2' and light['name']=='English Bay Anchorage East':
         context = ('<h2>Another record from English Bay</h2><p>The Ship Fund lists the container ship '
                    '<em>Europe</em> in English Bay on 21 January 2023. '
@@ -220,9 +223,13 @@ def profile(light,section,retrieved,near,matching,section_matches,section_total)
 def generate(stage,snapshot):
     records=snapshot['lights']
     sections=snapshot['sections']
+    archive=json.loads((stage/'history/atlantic.json').read_text(encoding='utf-8'))
+    validate_history(archive)
+    profiles=matched_profiles(archive,records)
+    (stage/'history/profiles.json').write_text(json.dumps({n:key(r) for n,r in profiles.items()},separators=(',',':'))+'\n')
     output=stage/'records'
     output.mkdir()
-    paths=['https://coolcode.ca/lightkeeper/tap/','https://coolcode.ca/lightkeeper/keepers/','https://coolcode.ca/lightkeeper/play/','https://coolcode.ca/lightkeeper/navigation-fees/']
+    paths=['https://coolcode.ca/lightkeeper/history/','https://coolcode.ca/lightkeeper/tap/','https://coolcode.ca/lightkeeper/keepers/','https://coolcode.ca/lightkeeper/play/','https://coolcode.ca/lightkeeper/navigation-fees/']
     def write(route,page):
         folder=output/route
         folder.mkdir(exist_ok=True)
@@ -245,7 +252,7 @@ def generate(stage,snapshot):
             charts[code][signature(r)].append(r)
     for r in records:
         count = len(charts[r['section']][signature(r)])
-        write(key(r)+'/',profile(r,sections[r['section']],snapshot.get('retrieved'),geography.closest(r,2),groups[signature(r)].closest(r,1),count,len(by_section[r['section']])))
+        write(key(r)+'/',profile(r,sections[r['section']],snapshot.get('retrieved'),geography.closest(r,2),groups[signature(r)].closest(r,1),count,len(by_section[r['section']]),profiles.get(r['number']) is r))
     volumes=defaultdict(list)
     for code,group in sorted(by_section.items(),key=lambda x:sections[x[0]]['area']):
         section=sections[code]
@@ -263,7 +270,7 @@ def generate(stage,snapshot):
     sample=''.join(f'<li><a href="{key(r)}/">{escape(r["name"])}</a><span>{escape(signature(r))} · LL {escape(r["number"])}</span></li>' for r in examples)
     contents=''.join('<h2>'+escape(vol)+'</h2><ul class="section-list">'+''.join(volumes[vol])+'</ul>' for vol in sorted(volumes))
     desc=f'Browse {len(records):,} Canadian lights in {len(by_section)} Coast Guard sections. Read a light’s signal and compare nearby lights.'
-    write('',htmlpage('', 'Canadian light profiles by Coast Guard section', desc, f'<h1>Canadian light directory</h1><p>{desc}</p><ul class="record-list samples">{sample}</ul>{contents}'))
+    write('',htmlpage('', 'Canadian light profiles by Coast Guard section', desc, f'<h1>Canadian light directory</h1><p>{desc}</p><p><a href="../history/">Compare historical Atlantic editions</a></p><ul class="record-list samples">{sample}</ul>{contents}'))
     urls=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for url in sorted(paths): ET.SubElement(ET.SubElement(urls,'url'),'loc').text=url
     ET.ElementTree(urls).write(stage/'sitemap.xml',encoding='utf-8',xml_declaration=True)

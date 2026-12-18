@@ -13,7 +13,10 @@
     "Coast Guard",
     "signals",
     "marine navigation fees",
-    "cruise ships"
+    "cruise ships",
+    "Atlantic List of Lights archive",
+    "Sambro",
+    "Peggy’s Cove"
   ],
   "icon": "anchor",
   "url": "/lightkeeper/",
@@ -22,12 +25,12 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "The Coast Guard’s List of Lights gives each light’s position, colour and flash pattern.",
-    "cadence": "Twice monthly"
+    "detail": "The Coast Guard’s List of Lights supplies the signal profiles. A separate Atlantic archive compares selected 2009 entries and monthly editions from August 2023 to January 2026.",
+    "cadence": "Profiles twice monthly, archive fixed"
   },
   "result_directory": {
     "path": "records/",
-    "additional_paths": ["navigation-fees/", "keepers/"],
+    "additional_paths": ["navigation-fees/", "keepers/", "history/"],
     "title": "Canadian light signals and nearby stations by Coast Guard section"
   },
   "dataset": {

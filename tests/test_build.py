@@ -56,8 +56,16 @@ class BuildTests(unittest.TestCase):
         self.assertIn('https://coolcode.ca/lightkeeper/tap/', urls)
         self.assertIn('href="./tap/"', page)
         self.assertTrue((output/'tap/index.html').is_file())
-        self.assertEqual(len(urls), 5+len(data['lights'])+len({r['section'] for r in data['lights']}))
+        self.assertEqual(len(urls), 6+len(data['lights'])+len({r['section'] for r in data['lights']}))
         self.assertEqual(len(set(urls)), len(urls))
+        self.assertIn('https://coolcode.ca/lightkeeper/history/',urls)
+        self.assertIn('href="./history/"',page)
+        self.assertIn('href="../../history/#ll=486"',(output/'records/atl-486/index.html').read_text())
+        links = json.loads((output/'history/profiles.json').read_text())
+        self.assertEqual(links['486'],'atl-486')
+        self.assertNotIn('110',links)
+        for target in links.values():
+            self.assertTrue((output/'records'/target/'index.html').is_file())
         # These are the published examples illustrated in the keeper guide.
         lights = {light['id']: light for light in data['lights']}
         self.assertEqual(lights['pac-180']['durations'], [0.1, 4.9])

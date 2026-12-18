@@ -1,6 +1,8 @@
 # Lightkeeper
 
 <!-- coolcode:guide -->
+Compare Peggy’s Cove Wharf in 2009 and August 2023. The printed signal changed from steady green to a green flash every three seconds. Check the page in each Coast Guard edition.
+
 Compare Peggy’s Point with Peggy’s Cove Wharf on one clock. In 15 seconds three red flashes start at the Point and five green ones at the wharf. Drag the time marker to check both lights. Open Tide & Dark from the Point to plan a photograph using the same coordinates. Halifax supplies the regional tide reference.
 
 Tap a light pattern or enter 1, 2. The wharf shares its first flash and dark interval with longer cycles. Add 1, 8 and look for Black Rock.
@@ -23,6 +25,38 @@ Find Canadian light stations and buoys by name, light number, colour or area. Ch
 The 5 December 2026 archive contains 1,430 eligible lights in 81 timing groups. The exercise accepts only complete published intervals and equal isophase intervals for a single colour. It checks that each cycle adds to the listed period and excludes approximate illustrations. Grouped rhythms can start on any flash. Every completed interval must match within the selected allowance, including across repeats. Results group identical timings, show a complete cycle from the closest start and include all possible next durations. Timing alone cannot identify a light. Never use this exercise for navigation.
 
 Try [1 second lit and 2 dark](https://coolcode.ca/lightkeeper/tap/#t=1,2&m=0). In that snapshot 38 lights share the timing across three rhythms. Another one-second flash still fits all three. A dark interval of eight seconds narrows this to [Black Rock](https://coolcode.ca/lightkeeper/tap/#t=1,2,1,8&m=0). In contrast, [Peggy’s Point and Chatham Point](https://coolcode.ca/lightkeeper/tap/#t=1.5,3.5&m=0) have identical timing on opposite coasts.
+
+## Compare Atlantic editions
+
+[Peggy’s Cove Wharf, Atlantic LL 486](https://coolcode.ca/lightkeeper/history/#ll=486) appeared as a fixed green light in the 2009 scan (PDF p. 68). The August 2023 edition (p. 82) lists a green flash every three seconds. The gap does not reveal the date of a physical change. [Sambro, LL 507](https://coolcode.ca/lightkeeper/history/#ll=507) kept the same indexed characteristics across those two listings. For adjacent publications compare [Mars Rock in December 2024 and January 2025](https://coolcode.ca/lightkeeper/history/#ll=523&from=2024-12&to=2025-01).
+
+Search any indexed name, exact list number or international identifier. Use the filters to find differing descriptions, signals or measurements. Each dated entry links to its PDF and identifies its correction date. The CSV includes all 33 editions for one list number with gaps marked. Share links use a fragment with only the list number and selected editions. Filtering, comparison and export run locally. Never use this historical archive for navigation.
+
+### Coverage and provenance
+
+The [Government of Canada Publications catalogue, D16-8E-PDF](https://www.publications.gc.ca/site/eng/9.507432/publication.html) listed 33 English Atlantic PDFs at retrieval on December 18, 2026. This separate historical extract carries the Canadian Coast Guard Open Information Licence and its attribution. The twice-monthly NOTMAR refresh leaves it unchanged. The display dates are catalogue editions. A PDF can repeat an earlier section correction, and neither date establishes when a change took effect.
+
+- The 2001 and 2013 files contain 19 and 21 pages of front matter respectively. Neither contains station tables. No interpolation fills the intervening years.
+- The 2009 scan was corrected through May. Thirteen rows were transcribed and checked visually on the numbered PDF pages in `scripts/import_history.py`. Other scan rows remain outside this selection. OCR errors in the scan can change letters and numbers.
+- The 30 monthly PDF editions run from August 2023 through January 2026. They contribute 89,683 readable rows. Together with the scan selection there are 89,696 observations under 3,509 different Atlantic numbers. Repeated observations describe successive editions, never counts of stations in service.
+- Extraction uses the two printed table layouts. It keeps rows with a readable name and a simple, single-colour characteristic, omitting shared name cells, missing or composite signals and repeated numbers within an edition. For example LL 110 appears twice in January 2026 on PDF p. 35. The table redesign allowed more entries to be read in that edition. Do not infer establishment, closure, discontinuation or physical alterations from these differences. Missing heights and ranges stay blank.
+- Names preserve printed wording where readable, with line breaks folded and RACON details excluded. Formatting and revised terminology can appear among differences. The exact Atlantic number is a lookup key. It does not establish continuous identity. Links to the separate NOTMAR snapshot require the same number exactly once there, a January 2026 observation and a matching name after punctuation and case normalization.
+
+The [JSON](https://coolcode.ca/lightkeeper/history/atlantic.json) lists editions in chronological order with source URLs, catalogue dates, PDF sizes in pages, document hashes, original column-guide page numbers, page corrections and automated omission counts. The [January 2026 dictionary](https://publications.gc.ca/collections/collection_2026/mpo-dfo/Fs151-9-2026-1-eng.pdf#page=14) explains columns 1–8 on PDF pages 14–17. For each entry in `lights`, an array of versions holds the distinct descriptions. A version’s `pages[i]` is its 1-based PDF page in `editions[i]`. A null page means that version has no indexed observation there. At most one version per list number and edition may have a page. The section correction is `editions[i].corrections[page]`. Times are seconds, focal height metres and nominal range nautical miles.
+
+### Reproduce the history extract
+
+Download the files listed in `scripts/history-sources.json` into a directory outside the repository, retaining the published filenames. On an archive introduction page choose “Continue to publication”. Install PyMuPDF locally for this import only and Poppler for the independent check. The offline build and ordinary refresh need neither.
+
+```sh
+python3 -m pip install PyMuPDF==1.26.6
+python3 scripts/import_history.py /path/to/atlantic-pdfs --check
+python3 scripts/check_history_rows.py /path/to/atlantic-pdfs
+```
+
+Omit `--check` on the first command that runs the importer to reproduce the reviewed JSON. It verifies each source against the manifest and validates the aggregate digest before replacement. The independent audit uses Poppler to locate the expected number and signal on each PDF page for the monthly rows. The 2009 comparison relies on visual transcription.
+
+Before adding a reviewed edition, preserve earlier PDFs and page indexes, verify licence and attribution, record its URL, checksum, issue, page count and dictionary page, and review the PDF layout. Check new or ambiguous readings independently before updating the date, source manifest, expected period and digest in the scripts. Update the examples, counts, assumptions and tests together. Run the ordinary test suite, build and browser smoke checks before publishing the code and JSON. Keep source PDFs out of the repository.
 
 ## Play Harbour Lights
 

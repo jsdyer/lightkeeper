@@ -1,0 +1,233 @@
+[
+  {
+    "issue": "2001",
+    "url": "https://publications.gc.ca/collections/Collection/T34-5-2001E.pdf",
+    "sha256": "4d24ee3b1fe84b4d0e7ea28851d7ec0210dbd6abcf7a11ce3d74c6642bc4957a",
+    "pages": 19,
+    "dictionary": 6
+  },
+  {
+    "issue": "2009",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2009-eng.pdf",
+    "sha256": "c9962c231edafde4471979375bf988a4cbd3867c41cf8da361dee64b1d0a1358",
+    "pages": 317,
+    "dictionary": 8
+  },
+  {
+    "issue": "2013",
+    "url": "https://publications.gc.ca/collections/collection_2013/mpo-dfo/Fs151-9-2013-eng.pdf",
+    "sha256": "b8b4826bf83f601bfa45e5772c739d357c8b1f69da8472b671bc938c020b9bf9",
+    "pages": 21,
+    "dictionary": 8
+  },
+  {
+    "issue": "2023-08",
+    "url": "https://publications.gc.ca/collections/collection_2023/mpo-dfo/Fs151-9-2023-08-eng.pdf",
+    "sha256": "995c61588e9f634656939c0d9facfb2fbdbb417b12f5a76a64cf44864417d926",
+    "pages": 393,
+    "dictionary": 9
+  },
+  {
+    "issue": "2023-09",
+    "url": "https://publications.gc.ca/collections/collection_2023/mpo-dfo/Fs151-9-2023-09-eng.pdf",
+    "sha256": "bfb866bf0b25ab24663039e6fab158fc800bb938c8fb3b4e1c43556b24282d68",
+    "pages": 395,
+    "dictionary": 9
+  },
+  {
+    "issue": "2023-10",
+    "url": "https://publications.gc.ca/collections/collection_2023/mpo-dfo/Fs151-9-2023-10-eng.pdf",
+    "sha256": "db8305d7792c786b240d88b2f7a8af0d5deb874c7eaf966f320694ea4ca131b3",
+    "pages": 396,
+    "dictionary": 9
+  },
+  {
+    "issue": "2023-11",
+    "url": "https://publications.gc.ca/collections/collection_2023/mpo-dfo/Fs151-9-2023-11-eng.pdf",
+    "sha256": "d8ce338989f0853b33bf69a3742fb91116ccde79cfd18e03525fc589062d46d4",
+    "pages": 396,
+    "dictionary": 9
+  },
+  {
+    "issue": "2023-12",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2023-12-eng.pdf",
+    "sha256": "28ee31d63e219a6442e8aaf5663aec3c6c951cdbf605a3b25c84a0644f391838",
+    "pages": 396,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-01",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-01-eng.pdf",
+    "sha256": "a3a0efad89ff4cdbd3f4a55d989460d4af6574aec7cc8be76c15d1e03e9eed18",
+    "pages": 396,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-02",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-02-eng.pdf",
+    "sha256": "933fc6c4254e7daa8e24f030ab4cd46e3dbbf5304fa2876ae54b63a71f236d9f",
+    "pages": 397,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-03",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-03-eng.pdf",
+    "sha256": "73fd296ce07421147264ffecbce7207a6b7040f1f71be68b36682c8caa7d73ec",
+    "pages": 400,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-04",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-04-eng.pdf",
+    "sha256": "9c9a16741bd337dd9acb2ed24e22a5d625182b526f2bb386e7632d492b41b3e6",
+    "pages": 399,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-05",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-05-eng.pdf",
+    "sha256": "1d7ac4a4ef23895bfe7afdefb4a73d17ba0cf97e1f8b1c8bd43d04dbf5d3f658",
+    "pages": 401,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-06",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-06-eng.pdf",
+    "sha256": "e69931a79ab7ab91830a9cd71056c1e3ceedcdeb9f2dc0d814dfd9a728c15e8d",
+    "pages": 403,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-07",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-07-eng.pdf",
+    "sha256": "aea89fd0a2a677e1e931bed499da12579c2f33b58b4f226b1817f3de34ef4e00",
+    "pages": 403,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-08",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-08-eng.pdf",
+    "sha256": "ec6866fcf402583e7eda7f1b411c18a2f0291424eb05c77b408489c99762f22a",
+    "pages": 404,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-09",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-09-eng.pdf",
+    "sha256": "13b89f7883606b161593529e7a30d23e9d8e7348623deb2c3ba9c1a0e9981210",
+    "pages": 404,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-10",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-10-eng.pdf",
+    "sha256": "4b95ec868de835dc4dd9a469e5f7c051238e5061810f2bfac4f9ff394f205632",
+    "pages": 404,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-11",
+    "url": "https://publications.gc.ca/collections/collection_2024/mpo-dfo/Fs151-9-2024-11-eng.pdf",
+    "sha256": "969ab0894b17940067e28acddf2f46abb266749938d713492a73a61948e6dd42",
+    "pages": 404,
+    "dictionary": 9
+  },
+  {
+    "issue": "2024-12",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2024-12-eng.pdf",
+    "sha256": "9fa3b666fd26d3282273e2980e3ca43ca3fcf12be8319fc446a6713f4a4f6e02",
+    "pages": 406,
+    "dictionary": 9
+  },
+  {
+    "issue": "2025-01",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-01-eng.pdf",
+    "sha256": "90ca0960332a85ef67f8fc880df2c3a3b8dde225536b1a47ca05afed35b12377",
+    "pages": 407,
+    "dictionary": 9
+  },
+  {
+    "issue": "2025-02",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-02-eng.pdf",
+    "sha256": "f23ad45fc8042c1ac302db18116984948165a48bcf18021a19760d0ef5ce60b6",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-03",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-03-eng.pdf",
+    "sha256": "8629d7e64a12e5f2f9b08ad21db63255d323008229f2e45a922b1dbbfb513e73",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-04",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-04-eng.pdf",
+    "sha256": "f83b99933561b831e4acb65d5470bb5179ea139458f69ca3fad97348cf2b4d57",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-05",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-05-eng.pdf",
+    "sha256": "6e03f761dde2ccfe6cd2ecb09f1196877714a3b8fb5625bba2ea7262a62d2ab1",
+    "pages": 410,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-06",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-06-eng.pdf",
+    "sha256": "0cd0a255b69cd28f4730a16a99c91a865fcbb6942df984c251106aeabb137bb4",
+    "pages": 411,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-07",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-07-eng.pdf",
+    "sha256": "98ceba9d7a294f6c032afbd40d76b0ab58bd69385d1f50517eaafadd22b2bfb4",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-08",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-08-eng.pdf",
+    "sha256": "24232a18fcf594d51eac4deb482b0b878ad4bae1aadd85b71bd80e6f7b3bfad5",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-09",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-09-eng.pdf",
+    "sha256": "1f80aede01821d6d448cc13574f2d9100e692f233a4eb4e3e8107f2abaa68b74",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-10",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-10-eng.pdf",
+    "sha256": "9af285078101d648e4f3ce1179ef8991687968bdc5eb07adf900a7b41224e13c",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-11",
+    "url": "https://publications.gc.ca/collections/collection_2025/mpo-dfo/Fs151-9-2025-11-eng.pdf",
+    "sha256": "d462210f62da0c37d02f42f91dd6638f7dc8946dc381a25576db6883e27e04ba",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2025-12",
+    "url": "https://publications.gc.ca/collections/collection_2026/mpo-dfo/Fs151-9-2025-12-eng.pdf",
+    "sha256": "216ae8078eae233aa539fe6ae40b977cf4ee7bc27708741beb9ce2101c4d8e7f",
+    "pages": 409,
+    "dictionary": 10
+  },
+  {
+    "issue": "2026-01",
+    "url": "https://publications.gc.ca/collections/collection_2026/mpo-dfo/Fs151-9-2026-1-eng.pdf",
+    "sha256": "96573fcca13219c48f5136854be37ce0c0fb1fb708257380e1b053a1f54f9731",
+    "pages": 327,
+    "dictionary": 14
+  }
+]

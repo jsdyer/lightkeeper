@@ -16,6 +16,60 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_history(page,base):
+    page.goto(base+'history/')
+    page.wait_for_selector('#workbench:visible')
+    assert 'Never use for navigation' in page.text_content('.warning')
+    assert page.locator('#lights option').count()==3509
+    assert page.input_value('#lights')=='486'
+    assert page.inner_text('#start .sign')=='F G' and page.inner_text('#end .sign')=='Fl G 3s'
+    assert page.locator('#start .source a').get_attribute('href').endswith('Fs151-9-2009-eng.pdf#page=68')
+    assert page.locator('#runs button').count()==3
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#query','H3632')
+    assert page.inner_text('#name')=='Sambro' and 'fields match' in page.inner_text('#differences')
+    page.click('#profile')
+    assert page.url.endswith('records/atl-507/')
+    page.click('a[href="../../history/#ll=507"]')
+    page.wait_for_selector('#comparison:visible')
+    assert page.input_value('#lights')=='507'
+    page.click('button[data-ll="523"]')
+    page.locator('#runs button').last.click()
+    assert page.url.endswith('#ll=523&from=2024-12&to=2025-01')
+    page.reload()
+    page.wait_for_selector('#comparison:visible')
+    assert page.inner_text('#start .sign')=='Fl G 4s' and page.inner_text('#end .sign')=='Q G 1s'
+    page.click('#timeline summary')
+    assert page.locator('#observations li').count()==33
+    page.click('#editions summary')
+    assert page.locator('#directory li').count()==33
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#query','Harbour Smart Buoy')
+    assert page.input_value('#lights')=='98.8'
+    assert 'ODAS' in page.inner_text('#name')
+    page.fill('#query','<img onerror=alert(1)>')
+    assert page.is_hidden('#comparison') and page.is_visible('#notice')
+    assert '<img' not in page.url
+    page.click('#reset')
+    page.select_option('#filter','signal')
+    assert page.locator('#lights option').count()==71
+    page.click('button[data-ll="545"]')
+    with page.expect_download() as event:
+        page.click('#save')
+    import csv
+    with event.value.path().open(encoding='utf-8',newline='') as stream:
+        rows=list(csv.DictReader(stream))
+    assert len(rows)==33 and rows[1]['rhythm']=='Fl' and rows[-1]['rhythm']=='LFl'
+    assert rows[2]['coverage']=='front matter' and all(r['ll_number']=='545' for r in rows)
+    page.fill('#query','LL 501')
+    assert page.is_hidden('#end') and 'Only one' in page.inner_text('#differences')
+    page.goto(base+'history/#ll=__proto__')
+    page.wait_for_selector('#notice:visible')
+    assert page.input_value('#lights')=='486'
+    page.goto(base+'history/#ll=486&from=2013&to=2009')
+    assert page.is_visible('#notice') and page.input_value('#lights')=='486'
+
+
 def check_tap(page,base):
     page.goto(base+'tap/')
     page.wait_for_selector('#total:visible')
@@ -208,10 +262,11 @@ def main():
                     assert page.url.endswith('/keepers/')
                     check_fees(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
                     check_tap(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
+                    check_history(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
 
                 assert not errors, errors
                 browser.close()
-            print("Browser checks passed: project subpath, station lookup, timing, comparison, identify mode and mobile layout")
+            print("Browser checks passed: project subpath, station lookup, timing, comparison, history, identify mode and mobile layout")
         finally:
             server.shutdown()
 
