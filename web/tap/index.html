@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tap a light pattern · Lightkeeper · CoolCode</title>
+<meta name="description" content="Tap each change from light to dark, or enter intervals in seconds. See how many Canadian coastal lights share a rhythm and which interval breaks a tie.">
+<link rel="canonical" href="https://coolcode.ca/lightkeeper/tap/">
+<link rel="icon" href="../beacon.svg">
+<link rel="stylesheet" href="tap.css">
+<script type="module" src="tap.mjs"></script>
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<nav>
+  <a href="../"><img src="../beacon.svg" width="40" height="40" alt="">Lightkeeper</a>
+  <a href="../records/">Browse lights</a>
+  <a href="https://coolcode.ca/">CoolCode</a>
+</nav>
+<main>
+  <p class="tag">Signal practice · Education only · Never use for navigation</p>
+  <h1>Which lights match your taps?</h1>
+  <p class="intro">Peggy’s Cove Wharf lights up for one second and goes dark for two. How many other rhythms could start the same way?</p>
+  <noscript>Timing requires JavaScript. <a href="../records/atl-486/">Read the wharf’s light profile.</a></noscript>
+  <p id="loading" role="status">Opening the archived timings…</p>
+  <section id="workbench" aria-label="Tap or enter a pattern" hidden>
+    <div class="record">
+      <h2>Tap each change</h2>
+      <p>Start a new pattern as the light comes on. Tap when it goes dark and again when it lights up. Stop after the last change.</p>
+      <button id="tap" type="button">Tap at first light</button>
+      <div class="row">
+        <span id="counter" role="status">Ready to start</span>
+        <button id="stop" type="button" disabled>Stop</button>
+      </div>
+    </div>
+    <div class="controls">
+      <label for="seconds">Seconds in order · lit, dark, lit, dark…</label>
+      <input id="seconds" type="text" maxlength="256" autocomplete="off" spellcheck="false" placeholder="1, 2, 1, 8" aria-describedby="hint">
+      <small id="hint">Enter 2–16 intervals separated by commas or spaces. Use 0.001 to 60 seconds each.</small>
+      <div class="row">
+        <label for="margin">Allow per interval</label>
+        <select id="margin">
+          <option value="0">Exact</option>
+          <option value="0.1">±0.1 s</option>
+          <option value="0.2" selected>±0.2 s</option>
+          <option value="0.4">±0.4 s</option>
+        </select>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <div class="row" id="samples" role="group" aria-label="Example intervals">
+        <strong>Try</strong>
+        <button type="button" data-sample="1, 2">Wharf</button>
+        <button type="button" data-sample="1.5, 3.5">Point</button>
+        <button type="button" data-sample="1, 2, 1, 8">Black Rock</button>
+      </div>
+    </div>
+  </section>
+  <section id="results" hidden aria-labelledby="total">
+    <div class="row"><h2 id="total" role="status"></h2><a id="share" hidden>Link to this pattern</a></div>
+    <p id="reason"></p>
+    <div id="guide" hidden>
+      <div class="row">
+        <span class="key lit">Lit</span>
+        <span class="key dark">Dark</span>
+        <span id="scale"></span>
+      </div>
+      <div id="input-strip"></div>
+    </div>
+    <div id="matches"></div>
+  </section>
+  <section class="notes">
+    <h2>How to read a match</h2>
+    <p>Every measured interval must fit the allowance. A sequence may begin on any flash in a group and wrap into the next cycle. The bars show a full cycle from the closest matching start. If several starts fit, you’ll see every possible next duration.</p>
+    <p>Matches appear in order of their largest timing error, smallest first. A timing match can span several colours, coasts or types of light. Even a single match cannot identify a light.</p>
+    <p id="coverage"></p>
+    <p>Practice only. For navigation, consult official current charts, publications and notices. Timings stay in this page. Links you choose to share include your intervals and allowance.</p>
+    <p><a href="../#light=atl-487&amp;view=compare&amp;compare=atl-486">Compare the two Peggy’s Cove lights</a> · <a href="../#sources">Sources and coverage</a> · <a href="https://github.com/jsdyer/lightkeeper">Source code</a></p>
+    <p class="fine">Contains information published by the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast Guard</a> and Department of Fisheries and Oceans licensed under the <a href="https://www.canada.ca/en/canadian-coast-guard/corporate/publications/open-information-licence.html">Canadian Coast Guard Open Information Licence</a>. This Information is available in its original format for free download on the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast Guard website</a> and the <a href="https://notmar.gc.ca/">Monthly Edition of the Notices to Mariners (NOTMAR) website</a>.</p>
+  </section>
+</main>
+</body>
+</html>

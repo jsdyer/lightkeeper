@@ -3,6 +3,8 @@
 <!-- coolcode:guide -->
 Compare Peggy’s Point with Peggy’s Cove Wharf on one clock. In 15 seconds three red flashes start at the Point and five green ones at the wharf. Drag the time marker to check both lights. Open Tide & Dark from the Point to plan a photograph using the same coordinates. Halifax supplies the regional tide reference.
 
+Tap a light pattern or enter 1, 2. The wharf shares its first flash and dark interval with longer cycles. Add 1, 8 and look for Black Rock.
+
 Compare Coast Guard fees for a foreign cruise ship on two coasts. Add visits to see when the next arrival adds nothing to the bill. Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison.
 <!-- /coolcode:guide -->
 
@@ -13,6 +15,14 @@ Find Canadian light stations and buoys by name, light number, colour or area. Ch
 ## Read two rhythms together
 
 [Compare both Peggy’s Cove lights](https://coolcode.ca/lightkeeper/#light=atl-487&view=compare&compare=atl-486). Each row starts at the beginning of a lit interval. The clock counts flash starts from zero up to, excluding, the end time. Only continuous lights, published interval sequences matching the period, and equal isophase intervals qualify. Other records retain their separate labelled illustrations or official notation. The two clocks are aligned for learning and cannot establish synchronization or navigation timing.
+
+## Tap a pattern
+
+[Tap a coastal light rhythm](https://coolcode.ca/lightkeeper/tap/) or enter intervals in seconds. A tap starts timing at the beginning of a flash. Tap at every change from lit to dark or dark to lit. Stop discards the unfinished interval. The page pauses capture if hidden and stores nothing. You can share the finished sequence and allowance in a URL fragment.
+
+The 5 December 2026 archive contains 1,430 eligible lights in 81 timing groups. The exercise accepts only complete published intervals and equal isophase intervals for a single colour. It checks that each cycle adds to the listed period and excludes approximate illustrations. Grouped rhythms can start on any flash. Every completed interval must match within the selected allowance, including across repeats. Results group identical timings, show a complete cycle from the closest start and include all possible next durations. Timing alone cannot identify a light. Never use this exercise for navigation.
+
+Try [1 second lit and 2 dark](https://coolcode.ca/lightkeeper/tap/#t=1,2&m=0). In that snapshot 38 lights share the timing across three rhythms. Another one-second flash still fits all three. A dark interval of eight seconds narrows this to [Black Rock](https://coolcode.ca/lightkeeper/tap/#t=1,2,1,8&m=0). In contrast, [Peggy’s Point and Chatham Point](https://coolcode.ca/lightkeeper/tap/#t=1.5,3.5&m=0) have identical timing on opposite coasts.
 
 ## Play Harbour Lights
 

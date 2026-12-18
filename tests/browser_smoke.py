@@ -16,6 +16,63 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_tap(page,base):
+    page.goto(base+'tap/')
+    page.wait_for_selector('#total:visible')
+    assert 'interval 4 (dark)' in page.inner_text('#reason')
+    assert '2, 5' in page.inner_text('#reason') and 'or 8' in page.inner_text('#reason')
+    assert page.locator('#matches article').count() >= 3
+    assert 'Never use for navigation' in page.text_content('.tag')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#seconds','1, 2, 1')
+    assert 'Next dark interval · 2 or 5 s' in page.inner_text('#matches')
+    page.select_option('#margin','0')
+    page.click('[data-sample="1.5, 3.5"]')
+    assert 'same timing' in page.inner_text('#reason')
+    page.locator('#matches summary').first.press('Enter')
+    page.wait_for_selector('#matches details[open] li')
+    assert "Peggy's Point" in page.inner_text('#matches')
+    assert 'Chatham Point' in page.inner_text('#matches')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.click('[data-sample="1, 2, 1, 8"]')
+    page.click('#share')
+    page.reload()
+    page.wait_for_selector('#total:visible')
+    assert page.input_value('#seconds')=='1, 2, 1, 8'
+    assert page.input_value('#margin')=='0'
+    page.locator('#matches summary').first.click()
+    page.get_by_role('link',name='Black Rock · Atlantic LL 193').click()
+    assert page.url.endswith('/records/atl-193/')
+    page.goto(base+'tap/#t=-1,5&m=99')
+    page.wait_for_selector('#total:visible')
+    assert 'Invalid' in page.inner_text('#counter')
+    page.fill('#seconds','1,,2')
+    assert page.is_hidden('#share') and page.locator('#matches article').count()==0
+    page.fill('#seconds','58,59')
+    assert '0 rhythms' in page.inner_text('#total')
+    page.click('#clear')
+    assert page.is_hidden('#share')
+    # Replay a known pattern with a controlled monotonic clock, including Stop
+    # during the next flash. Stop must discard that unfinished interval.
+    page.evaluate("""() => {
+      const old = performance.now;
+      try {
+        let tick = 0;
+        performance.now = () => tick;
+        for (tick of [0, 1000, 3000]) document.querySelector('#tap').click();
+        tick = 3300;
+        document.querySelector('#stop').click();
+      } finally { performance.now = old; }
+    }""")
+    assert page.input_value('#seconds')=='1, 2'
+    assert 'interval 4 (dark)' in page.inner_text('#reason')
+    page.locator('#tap').press('Space')
+    assert page.locator('#seconds').get_attribute('readonly') is not None
+    page.click('#stop')
+    assert page.input_value('#seconds')==''
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def check_fees(page,base):
     page.goto(base+'records/atl-487/')
     page.get_by_role('link',name='Ship fees',exact=True).click()
@@ -150,6 +207,7 @@ def main():
                     page.get_by_role('link', name='Keepers today').click()
                     assert page.url.endswith('/keepers/')
                     check_fees(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
+                    check_tap(page,f'http://127.0.0.1:{server.server_port}/example-tool/')
 
                 assert not errors, errors
                 browser.close()

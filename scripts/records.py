@@ -222,7 +222,7 @@ def generate(stage,snapshot):
     sections=snapshot['sections']
     output=stage/'records'
     output.mkdir()
-    paths=['https://coolcode.ca/lightkeeper/keepers/','https://coolcode.ca/lightkeeper/play/','https://coolcode.ca/lightkeeper/navigation-fees/']
+    paths=['https://coolcode.ca/lightkeeper/tap/','https://coolcode.ca/lightkeeper/keepers/','https://coolcode.ca/lightkeeper/play/','https://coolcode.ca/lightkeeper/navigation-fees/']
     def write(route,page):
         folder=output/route
         folder.mkdir(exist_ok=True)

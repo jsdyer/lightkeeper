@@ -53,7 +53,10 @@ class BuildTests(unittest.TestCase):
         self.assertTrue((output/'play/index.html').is_file())
         self.assertIn('https://coolcode.ca/lightkeeper/navigation-fees/',urls)
         self.assertIn('https://coolcode.ca/lightkeeper/keepers/',urls)
-        self.assertEqual(len(urls), 4+len(data['lights'])+len({r['section'] for r in data['lights']}))
+        self.assertIn('https://coolcode.ca/lightkeeper/tap/', urls)
+        self.assertIn('href="./tap/"', page)
+        self.assertTrue((output/'tap/index.html').is_file())
+        self.assertEqual(len(urls), 5+len(data['lights'])+len({r['section'] for r in data['lights']}))
         self.assertEqual(len(set(urls)), len(urls))
         # These are the published examples illustrated in the keeper guide.
         lights = {light['id']: light for light in data['lights']}
