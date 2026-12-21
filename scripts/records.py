@@ -156,13 +156,22 @@ def section_chart(groups, total):
             + ''.join(bars) + '</section>')
 
 
-def profile(light,section,retrieved,near,matching,section_matches,section_total,has_history=False):
-    name=escape(light['name'])
+def profile(light,sections,retrieved,near,matching,section_matches,section_total,has_history=False,*,namesakes):
+    section=sections[light['section']]
+    heading=light['name']
     num=escape(light['number'])
     chars=escape(signature(light))
     area=escape(section['area'])
     volume=escape(section['volume'])
     title=f"{light['name']} · {section['volume']} LL {light['number']} signal"
+    # A name can refer to different coasts or several lights in one harbour.
+    if len(namesakes)>1:
+        place=section['area']
+        if any(other['id'] != light['id'] and sections[other['section']]['area'] == place for other in namesakes):
+            heading += f" · LL {light['number']}"
+        else:
+            heading += f" · {place}"
+        title=f"{light['name']} · LL {light['number']} · {place}"
     summary=f"{light['name']} (LL {light['number']}) in {section['area']} shows {signature(light)}. {interpretation(light)}"
     rows=[('List of Lights number',f'{volume} LL {num}'),('Published position', f"{abs(light['lat']):.5f}° {'N' if light['lat']>=0 else 'S'}, {abs(light['lon']):.5f}° {'E' if light['lon']>=0 else 'W'}")]
     if light.get('height') is not None: rows.append(('Focal height',number(light['height'])+' m'))
@@ -189,6 +198,8 @@ def profile(light,section,retrieved,near,matching,section_matches,section_total,
             where += ' · Closest match for this listed signal'
         display=escape(other['name'])
         number_text=escape(other['number'])
+        if other['section'] != light['section'] and other['name'].casefold() == light['name'].casefold():
+            number_text += ' · ' + escape(sections[other['section']]['area'])
         return f'<li><a href="../{key(other)}/">{display} · LL {number_text}</a><span>{label} · {where}</span><a class="pair" href="{permalink(light,"compare",other)}">Compare both signals</a></li>'
     related='<h2>Nearest published positions</h2><p>Approximate straight-line distances from this light.</p><ul class="record-list">'+''.join(map(neighbour,near))+'</ul>' if near else ''
     same=''
@@ -196,6 +207,17 @@ def profile(light,section,retrieved,near,matching,section_matches,section_total,
         reason = ('Matches the rhythm, colour and listed period.' if light['period'] else
                   'Matches the published rhythm and colour. The source lists no cycle period for these entries.')
         same=f'<h2>Closest light with the same listed signal</h2><p>{reason}</p><ul class="record-list">'+neighbour(matching[0])+'</ul>'
+    # Keep just one profile link per light, including any already shown above.
+    shown={other['id'] for _,other in near + matching[:1]}
+    more=[]
+    for other in namesakes:
+        if other['id'] == light['id'] or other['id'] in shown:
+            continue
+        place=sections[other['section']]['area']
+        label=f"{other['name']} · LL {other['number']} · {place}"
+        more.append(f'<li><a href="../{key(other)}/">{escape(label)}</a><span>{escape(signature(other))}</span></li>')
+    if more:
+        same += '<h2>More lights with this name</h2><ul class="record-list">' + ''.join(more) + '</ul>'
     section_url=escape(section['url'],quote=True)
     check=f' Snapshot retrieved <time datetime="{retrieved}">{retrieved}</time>.' if retrieved else ' The snapshot has no recorded retrieval date.'
     context = (f'<h2>Earlier Atlantic editions</h2><p><a href="../../history/#ll={num}">Compare historical listings for LL {num}</a>. '
@@ -214,7 +236,7 @@ def profile(light,section,retrieved,near,matching,section_matches,section_total,
                  f'<a href="{section_url}">Check the Coast Guard table</a>.</p>')
     lat, lon = light['lat'], light['lon']
     marker = f'https://www.openstreetmap.org/?mlat={lat}&amp;mlon={lon}#map=14/{lat}/{lon}'
-    body=f'''<p class="record-kicker">{volume} · LL {num}</p><h1>{name}</h1><p><a href="../{section_key(light['section'])}/">{area}</a></p>
+    body=f'''<p class="record-kicker">{volume} · LL {num}</p><h1>{escape(heading)}</h1><p><a href="../{section_key(light['section'])}/">{area}</a></p>
 <section class="record-signal"><h2>{chars}</h2><p>{escape(interpretation(light))}</p>{timing}<div class="record-actions"><a href="{permalink(light,'signal')}">{action}</a><a href="{permalink(light,'map')}">Locate on the map</a></div><p class="position-link"><a href="{marker}" referrerpolicy="no-referrer">Published position on OpenStreetMap</a> · For navigation, use current official charts and notices.</p></section>
 <dl class="record-facts">{facts}</dl>{frequency}{related}{same}{context}<h2>Coast Guard record</h2><p>Look for LL {num} in the <a href="{section_url}">{area} table</a>. Section correction edition {escape(official_date(section))}.{check}</p><p>Read the <a href="{GUIDE}">Coast Guard’s signal guide</a> for the notation.</p>'''
     return htmlpage(key(light)+'/', title, summary, body)
@@ -240,7 +262,9 @@ def generate(stage,snapshot):
     geography=Neighbours(records)
     signatures=defaultdict(list)
     by_section=defaultdict(list)
+    by_name=defaultdict(list)
     for r in records:
+        by_name[r['name'].casefold()].append(r)
         signatures[signature(r)].append(r)
         by_section[r['section']].append(r)
     groups={chars:Neighbours(group) for chars,group in signatures.items()}
@@ -252,7 +276,10 @@ def generate(stage,snapshot):
             charts[code][signature(r)].append(r)
     for r in records:
         count = len(charts[r['section']][signature(r)])
-        write(key(r)+'/',profile(r,sections[r['section']],snapshot.get('retrieved'),geography.closest(r,2),groups[signature(r)].closest(r,1),count,len(by_section[r['section']]),profiles.get(r['number']) is r))
+        write(key(r)+'/', profile(
+            r, sections, snapshot.get('retrieved'), geography.closest(r,2), groups[signature(r)].closest(r,1),
+            count, len(by_section[r['section']]), profiles.get(r['number']) is r,
+            namesakes=by_name[r['name'].casefold()]))
     volumes=defaultdict(list)
     for code,group in sorted(by_section.items(),key=lambda x:sections[x[0]]['area']):
         section=sections[code]

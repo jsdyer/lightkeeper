@@ -5,13 +5,32 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from light_ids import assign_ids
-from records import Neighbours, distance, interpretation, key, strip, section_chart, signal_id
+from records import Neighbours, distance, interpretation, key, strip, section_chart, signal_id, profile
 
 
 class LightRecords(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = json.loads((Path(__file__).resolve().parents[1] / 'web/data/lights.json').read_text())['lights']
+
+    def test_namesakes_use_area_or_number_and_link_each_other_once(self):
+        # Include two lights in the same section, one in another section and
+        # one already linked in the list of nearest matches.
+        coast = dict(volume='Atlantic', area='Inlet & Bay', url='https://example.org/a', correction='10/2026')
+        sections = {'a':coast, 'b':dict(coast, area='South Coast')}
+        peers = [dict(self.rows[0], name='Point <A>', section=code, id=f'atl-{i}', number=str(i))
+                 for i,code in enumerate(('a','a','b','a'),1)]
+        light, near, far, match = peers
+        result = profile(light, sections, None, [(0.7,near)], [(1.3,match)], 4, 4, namesakes=peers)
+        self.assertIn('<h1>Point &lt;A&gt; · LL 1</h1>',result)
+        self.assertIn('<title>Point &lt;A&gt; · LL 1 · Inlet &amp; Bay',result)
+        self.assertNotIn('href="../atl-1/"',result)
+        for peer in peers[1:]:
+            self.assertEqual(result.count(f'href="../{key(peer)}/"'),1)
+        self.assertIn('LL 3 · South Coast</a>',result)
+        result = profile(far, sections, None, [], [], 1, 1, namesakes=peers)
+        self.assertIn('<h1>Point &lt;A&gt; · South Coast</h1>',result)
+        self.assertIn('LL 1 · Inlet &amp; Bay</a>',result)
 
     def test_timing_strip_requires_a_full_measured_cycle(self):
         self.assertIn('flex:4', strip(dict(period=5, durations=[1,4])))
