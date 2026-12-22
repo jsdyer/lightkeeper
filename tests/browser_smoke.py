@@ -181,6 +181,7 @@ def main():
                 assert "Chatham Point" in page.inner_text("#twins")
                 page.locator("#twins button").click()
                 assert page.input_value("#near") == "pac-518"
+                assert page.is_hidden("#twins button") and 'Showing Chatham Point.' in page.inner_text('#twins')
                 assert page.url.endswith("compare=pac-518")
                 page.locator("#time-ruler button").click()
                 page.wait_for_function("Number(document.querySelector('#time-ruler input').value)>0")

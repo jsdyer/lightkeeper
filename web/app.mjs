@@ -191,6 +191,12 @@ function compare(){
   const other=data.lights.find(r=>r.id===$('near').value);
   const link=$('pair-link');
   link.hidden=!other;
+  const match=$('twins').querySelector('button');
+  if(match){
+    const showing=match.dataset.light===other?.id;
+    match.hidden=showing;
+    $('twins').querySelector('strong').hidden=!showing;
+  }
   $('copied').textContent='';
   $('copy-pair').hidden=!other || !navigator.clipboard;
   ruler(other?[selected,other]:[selected]);
@@ -231,13 +237,17 @@ function comparisonChoices(light){
   const {light:far,km}=twins[0];
   const discover=make('button','Compare with '+far.name+' →');
   discover.type='button';
+  discover.dataset.light=far.id;
   discover.onclick=()=>{
     options.value=far.id; options.dispatchEvent(new Event('change'));
     $('time-ruler').scrollIntoView({block:'nearest'});
   };
-  summary.append(twins.length===1?'One other light has this exact timing. ':
-    twins.length.toLocaleString('en-CA')+' other lights have this exact timing. ',
-    'Farthest at '+Math.round(km).toLocaleString('en-CA')+' km. ',discover);
+  const distanceLabel=km<1 ? km.toFixed(1) : Math.round(km).toLocaleString('en-CA');
+  const location=make('strong','Showing '+far.name+'.');
+  summary.append(twins.length===1 ?
+    'One other light has this exact timing, '+distanceLabel+' km away. ' :
+    twins.length.toLocaleString('en-CA')+' other lights have this exact timing. The farthest is '+distanceLabel+' km away. ',
+    discover,location);
 }
 
 function installStops(){
@@ -456,6 +466,12 @@ async function open(){
       $('map-note').textContent='Map tiles unavailable. You can still choose lights from the directory.';
     });
     layer=L.layerGroup().addTo(map);map.on('moveend',mapPoints);
+    // The adjacent signal panel sets the map height after the data and fonts
+    // arrive. Leaflet's window resize listener misses these layout changes.
+    if(window.ResizeObserver){
+      const resize=new ResizeObserver(()=>map.invalidateSize({animate:false,debounceMoveend:true}));
+      resize.observe($('map'));
+    }
   }
   $('coverage').textContent=data.lights.length.toLocaleString('en-CA')+' lights · 3 volumes';
   $('dates').textContent=(data.retrieved ? 'Index retrieved '+data.retrieved : 'Retrieval date unrecorded')+'. Covers '+Object.keys(data.sections).length+' sections. '+data.omitted+' source rows lack a usable characteristic, position or identifier and are excluded.';
@@ -495,6 +511,7 @@ async function open(){
     }
   });
   filter(false);select(initial,false);exercise();
+  map?.invalidateSize({animate:false});
   restoreView(new URLSearchParams(location.hash.slice(1)));
 }
 open().catch(error=>{console.error(error);$('index-error').hidden=false;});
