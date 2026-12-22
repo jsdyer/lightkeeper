@@ -1,22 +1,98 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Canadian Coastal Lights and Signals · CoolCode</title><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./style.css"><script defer src="./vendor/leaflet.js"></script><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>Lightkeeper · Canadian Coastal Lights and Signals · CoolCode</title><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./style.css"><script defer src="./vendor/leaflet.js"></script><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="icon" href="./beacon.svg"><link rel="canonical" href="https://coolcode.ca/lightkeeper/">
+<link rel="preload" href="./beacon.webp" as="image">
+<link rel="stylesheet" href="./coast.css">
 </head>
-<body data-tool="{{TOOL_ID}}"><header><nav><a href="https://coolcode.ca/">← CoolCode</a><div><a href="./records/">Light profiles</a><a href="#practice">Identify a light</a><a href="#sources">Sources</a></div></nav></header>
-<main><div class="intro"><div><h1>{{TITLE}}</h1><p>Find a coastal light by name or List of Lights number. Try <a href="./records/atl-881/">LL 881, Henry Island in Cape Breton</a>, to see its published signal.</p></div><p class="coverage" id="coverage" role="status">{{LIGHT_COUNT}} lights in three Coast Guard volumes</p></div>
-<div class="example-start"><p><strong>Start at <a href="./records/{{EXAMPLE_PATH}}/">{{EXAMPLE_NAME}}</a>.</strong> {{EXAMPLE_MEANING}}</p><a href="./records/">Browse light profiles by area</a><a href="./history/">Compare historical Atlantic lights</a><a href="./tap/">Tap a light pattern</a><a href="./play/">Play Harbour Lights</a><a href="./keepers/">Does Canada still have lighthouse keepers?</a><a href="./navigation-fees/">Do ships pay for lighthouses?</a></div>
-<noscript><style>.workbench,.compare,.lower{display:none}</style><p>The light profiles include signal timings, nearby positions and Coast Guard sources. The map and playback use JavaScript.</p></noscript>
-<div class="workbench"><section class="chart"><div class="controls"><label>Find a light<input id="query" type="search" placeholder="Name, harbour or light number"></label><label>Coast<select id="coast"><option value="">All volumes</option><option>Pacific</option><option>Atlantic</option><option>Newfoundland and Labrador</option></select></label></div>
-<div class="map-selection"><p><strong id="map-light">Selected light</strong><span id="map-pattern"></span></p><button type="button" id="show-signal">See signal</button></div>
-<div id="map" aria-label="Map of published light positions"></div><div class="mapfoot"><span id="matches" aria-live="polite"></span><a href="#directory">Browse results ↓</a></div></section>
-<section class="station" aria-labelledby="name"><div class="stationtop"><span id="volume">Signal record</span><a id="deep" href="#">Permalink ↗</a></div><h2 id="name" tabindex="-1">Select a light</h2><p id="area"></p><p id="signal" class="code"></p><div id="preview"></div><dl id="facts"></dl><p><a id="profile" href="./records/">Read the full light profile</a></p><a id="source" href="https://notmar.gc.ca/list-lights">Official section ↗</a><p id="sectiondate" class="fine"></p></section></div>
-<section class="compare" aria-labelledby="compare-heading"><div><h2 id="compare-heading">Compare nearby lights</h2><p>Choose a neighbour and slide along the clock to check which light is lit.</p><a id="pair-link" hidden>Link to this pair</a></div><label>Nearby light<select id="near"></select></label><div id="time-ruler"></div><div class="compare-grid" id="comparison"></div></section>
-<div class="lower"><section id="directory"><h2>Light directory</h2><p id="listcount"></p><div id="rows"></div><button type="button" id="more" hidden>Show more lights</button></section>
-<section class="quiz" id="practice"><h2>Identify a light</h2><p>Read the colour and timing, or play the signal. Which listed light matches?</p><div id="clue"></div><div id="options"></div><p id="answer" aria-live="polite"></p><button type="button" id="new">Next signal</button><p><a href="./tap/">Try it in reverse. Tap a pattern and see which lights match.</a></p></section></div>
+<body class="landing" data-tool="{{TOOL_ID}}" data-no-coolcode-discovery>
+<a class="skip" href="#query">Find a light</a>
+<header>
+  <div class="sky">
+    <div class="wrap">
+      <a href="https://coolcode.ca/" class="hub">← CoolCode</a>
+      <p class="eyebrow"><span aria-hidden="true">✦</span> Canadian Coast Guard · List of Lights</p>
+      <h1>{{TITLE}}</h1>
+      <p class="lede">Play the signals of Canadian coastal lights and compare their rhythms.</p>
+      <p class="stats"><a href="./records/" id="coverage" role="status">{{LIGHT_COUNT}} lights · 3 volumes</a><span data-coolcode-data-date>{{SOURCE_CAPTURE}}</span></p>
+    </div>
+  </div>
+  <nav aria-label="Explore Lightkeeper"><div class="wrap">
+    <a href="#explore" aria-current="page"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Light map</a>
+    <a href="#compare"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 18h20M9 3v6m5 6v6"/></svg>Compare</a>
+    <a href="./tap/"><svg viewBox="0 0 24 24"><path d="M1 12h4l3-8 5 16 4-12 2 4h4"/></svg>Tap a pattern</a>
+    <a href="./history/"><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l3 2"/></svg>Atlantic archive</a>
+    <a href="#practice"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 9 1-2h4l1 2v1l-3 3v1m0 3v.3"/></svg>Signal quiz</a>
+    <a href="#guide"><svg viewBox="0 0 24 24"><path d="M2 4q6-2 10 1 4-3 10-1v16q-6-2-10 1-4-3-10-1zM12 5v16"/></svg>Field guide</a>
+    <a href="#sources">Sources</a>
+  </div></nav>
+</header>
+<main>
+<noscript><style>.workbench,.compare,.lower,.picker{display:none}</style><p>The map and signal player need JavaScript. <a href="./records/">Browse light profiles by area</a> to see published timings, nearby lights and Coast Guard sources.</p></noscript>
+<section class="picker" id="explore" aria-label="Find a light">
+  <div class="controls">
+    <div class="search">
+      <label for="query">Find a light</label>
+      <input id="query" type="search" autocomplete="off" placeholder="Name, harbour or LL number" aria-controls="suggestions">
+      <div id="suggestions" hidden></div>
+    </div>
+    <label>Coast<select id="coast"><option value="">All coasts</option><option>Pacific</option><option>Atlantic</option><option>Newfoundland and Labrador</option></select></label>
+    <label>Light colour<select id="colour"><option value="">All colours</option></select></label>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <div class="trips"><span>Coastal stops</span><div id="stops"></div></div>
+</section>
+<div id="index-error" role="alert" hidden>Light data could not load. <a href="./records/">Browse light profiles</a> or reload the page.</div>
+<div class="workbench">
+  <section class="chart" aria-label="Coastal light map">
+    <div class="map-selection"><p><strong id="map-light">Selected light</strong><span id="map-pattern"></span></p><button type="button" id="show-signal">See signal</button></div>
+    <div id="map" aria-label="Map of published light positions"></div>
+    <div class="mapfoot"><span id="matches" aria-live="polite"></span><button type="button" id="fit">Fit results</button><a href="#directory">Browse results ↓</a></div>
+    <p id="map-note" role="status" hidden></p>
+  </section>
+  <section class="station" id="station" aria-labelledby="name">
+    <div class="stationtop"><span id="volume">Signal record</span><a id="deep" href="#">Permalink ↗</a></div>
+    <h2 id="name" tabindex="-1">Select a light</h2><p id="area"></p>
+    <div class="instrument">
+      <div class="dial"><span class="lens" aria-hidden="true"></span><p id="signal" class="code"></p></div>
+      <div id="preview"></div>
+    </div>
+    <dl id="facts"></dl>
+    <div class="station-actions"><a id="profile" href="./records/">Full light profile →</a><a href="#compare">Compare signals ↓</a></div>
+    <p class="fine"><a id="source" href="https://notmar.gc.ca/list-lights">Official table ↗</a> · <span id="sectiondate"></span></p>
+  </section>
+</div>
+<p class="caution"><strong>For exploration only. Never use for navigation.</strong> <span>Zoom in to see individual lights. The map samples dense areas.</span></p>
+<section class="compare" id="compare" aria-labelledby="compare-heading">
+  <div><span class="eyebrow">Signal clock</span><h2 id="compare-heading" tabindex="-1">Compare two lights</h2>
+    <p>Play both patterns on one clock or drag the slider to freeze a moment.</p>
+    <a id="pair-link" hidden>Link to this pair</a>
+    <button type="button" id="copy-pair" hidden>Copy link</button><span role="status" id="copied"></span>
+  </div>
+  <div class="pair-controls">
+    <label>Compare with<select id="near"></select></label>
+    <p id="twins" hidden></p>
+  </div>
+  <div id="time-ruler"></div><div class="compare-grid" id="comparison"></div>
+</section>
+<div class="lower">
+  <section id="directory"><span class="eyebrow">Map results</span><h2>Light directory</h2><p id="listcount"></p><div id="rows"></div><button type="button" id="more" hidden>Show more lights</button><p><a href="#query">Edit search ↑</a> · <a href="./records/">Browse by chart area →</a></p></section>
+  <section class="quiz" id="practice"><span class="eyebrow">Signal quiz</span><h2>Identify a light</h2><p>Read the colour and timing or play the signal. Which light matches?</p><div id="clue"></div><div id="options"></div><p id="answer" aria-live="polite"></p><button type="button" id="new">Next signal</button><p><a href="./tap/">Tap your own pattern and see which lights match →</a></p></section>
+</div>
+<section id="guide">
+  <span class="eyebrow">Field guide</span><h2>Beyond the beam</h2>
+  <div class="guides">
+    <a href="./keepers/">Does Canada still have lighthouse keepers?<span>Visit Carmanah Point and Peggy’s Point to compare life at the two stations.</span></a>
+    <a href="./history/#ll=486">When did the wharf light change?<span>Follow Peggy’s Cove Wharf through earlier Atlantic editions.</span></a>
+    <a href="./navigation-fees/">Do ships pay for lighthouses?<span>Compare Coast Guard fees for cruise ship visits on two coasts.</span></a>
+    <a href="./play/">Play Harbour Lights<span>Practise the length of each flash against a published signal.</span></a>
+    <a href="./records/atl-881/">Henry Island, Cape Breton<span>Look up LL 881 in the Atlantic volume and explore nearby lights.</span></a>
+    <a href="./records/{{EXAMPLE_PATH}}/">{{EXAMPLE_NAME}}<span>{{EXAMPLE_MEANING}}</span></a>
+  </div>
+</section>
 <section id="sources"><h2>Sources &amp; coverage</h2><p>Lightkeeper indexes positioned, lit entries from the Pacific, Atlantic and Newfoundland and Labrador volumes of the Canadian Coast Guard’s <a href="https://notmar.gc.ca/list-lights">List of Lights, Buoys and Fog Signals</a>. Buoys, towers, inland waterways and sector lights can all appear. Each record links to its section and gives the section correction date. Dates differ between sections.</p>
 <div id="dataset" itemscope itemtype="https://schema.org/Dataset"><h3 itemprop="name">Canadian Coast Guard lights and signals</h3><p itemprop="description">A snapshot of {{LIGHT_COUNT}} positioned lights from the Pacific, Atlantic, and Newfoundland and Labrador volumes. The JSON includes list numbers, coordinates, signal notation, source sections and available timing. {{SOURCE_CAPTURE}}</p><link itemprop="isBasedOn" href="https://notmar.gc.ca/list-lights"><p itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload"><meta itemprop="encodingFormat" content="application/json"><a itemprop="contentUrl" href="./data/lights.json" download>Download the light records (JSON)</a></p>
 <p>Contains information published by the <span itemprop="creator" itemscope itemtype="https://schema.org/Organization"><a itemprop="url" href="https://www.canada.ca/en/canadian-coast-guard.html"><span itemprop="name">Canadian Coast Guard</span></a></span> and Department of Fisheries and Oceans licensed under the <a itemprop="license" href="{{DATASET_LICENCE}}">Canadian Coast Guard Open Information Licence</a>. This Information is available in its original format for free download on the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast Guard website</a> and the <a href="https://notmar.gc.ca/">Monthly Edition of the Notices to Mariners (NOTMAR) website</a>.</p>
 </div><p id="dates"></p><p>Educational exploration only. For navigation, consult official current charts, publications and notices. Observing a light in the field also depends on the viewing direction, visibility and operational status.</p>
-<p>Queries stay in your browser. OpenStreetMap receives requests for the map tiles in view. <a href="{{SOURCE_URL}}">Source code &amp; data processing ↗</a></p><small>Site built <time>BUILD_DATE_UTC</time> UTC.</small></section></main><footer><p><a href="https://coolcode.ca/report/?tool=lightkeeper" referrerpolicy="no-referrer">Report an issue</a></p></footer>
+<p>Queries stay in your browser. OpenStreetMap receives requests for the map tiles in view. <a href="{{SOURCE_URL}}">Source code &amp; data processing ↗</a></p><p data-coolcode-commitments>No CoolCode account · No ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p><small>Site built <time>BUILD_DATE_UTC</time> UTC.</small></section></main><footer><p><a href="https://coolcode.ca/report/?tool=lightkeeper" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>

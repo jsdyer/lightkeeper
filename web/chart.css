@@ -1,0 +1,22 @@
+/* Tokens and typography shared by the player, profiles and field guide. */
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Source Serif";src:url(fonts/display.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --ink:#092d41;--sea:#062d44;--teal:#046260;--muted:#485f6d;--gold:#ffd079;--foam:#a4efdf;
+  --line:#c9d6d2;--paper:#f8f7ef;--sand:var(--paper);
+  --sans:"DM Sans",system-ui,sans-serif;--display:"Source Serif",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color:var(--ink);background:var(--paper);font-family:var(--sans);line-height:1.48
+}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper)}
+body>header{background:var(--sea);color:white}
+body>nav{color:var(--ink)}
+body>nav a:first-child,body>header nav>a:first-child{font-weight:700;text-decoration:none}
+body>nav a:first-child img,header nav a:first-child img{border-radius:.6rem;background:var(--sea)}
+h1,h2,.records-page main h1{font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.04em;text-wrap:pretty}
+a{color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font-family:var(--sans);accent-color:var(--teal)}
+[hidden]{display:none!important}

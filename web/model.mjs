@@ -49,17 +49,38 @@ export function nearest(lights,light,limit=6) {
   return lights.filter(r=>r.id!==light.id).map(r=>({light:r,km:distance(light,r)})).sort((a,b)=>a.km-b.km).slice(0,limit);
 }
 
-export function search(lights, sections, query, coast) {
+// Match the entire documented cycle, in order, independent of colour.
+// A shared period or an illustrated pulse width is not enough.
+export function matchingCycles(lights, light) {
+  const pattern=segments(light);
+  if(!pattern.exact || !timeStrip(light,5)) return [];
+  return lights.filter(other=>{
+    if(other.id===light.id || other.period!==light.period) return false;
+    const candidate=segments(other);
+    return candidate.exact && candidate.bars.length===pattern.bars.length &&
+      pattern.bars.every((s,i)=>s===candidate.bars[i]);
+  }).map(other=>({light:other,km:distance(light,other)})).sort((a,b)=>b.km-a.km);
+}
+
+export function search(lights, sections, query, coast, colour='') {
   const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g,'');
   const words = normalize(query.trim())
     .replace(/\bll[\s-]*(\d+(?:\.\d+)?)(?=\s|$)/g, 'll:$1')
     .split(/\s+/).filter(Boolean);
-  return lights.filter(r=>{
+  const matches=lights.filter(r=>{
+    if(colour && (colour==='multiple' ? colours[r.colour] : r.colour!==colour)) return false;
     const section=sections[r.section];
     if (coast && section.volume!==coast) return false;
+    if(!words.length) return true;
     const hay=normalize([r.name,r.number,section.area,section.volume,signature(r),colours[r.colour]||''].join(' '));
     return words.every(word => word.startsWith('ll:') ? r.number === word.slice(3) : hay.includes(word));
   });
+  if(!words.length) return matches;
+  // A harbour name can also match every listing in its chart area.
+  const term=normalize(query.trim());
+  const rank=r=>normalize(r.name)===term || r.number===term ? 0 :
+    normalize(r.name).startsWith(term) ? 1 : normalize(r.name).includes(term) ? 2 : 3;
+  return matches.map(r=>[r,rank(r)]).sort((a,b)=>a[1]-b[1]).map(([r])=>r);
 }
 
 // Options differ by observable characteristic so each exercise has one answer.

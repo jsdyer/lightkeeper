@@ -46,3 +46,28 @@ test('an exact common scale counts flash starts and excludes its right boundary'
   assert.equal(timeStrip({colour:'W',rhythm:'Iso',period:4},5).at(-1).end,5);
   assert.deepEqual(timeStrip({colour:'W',rhythm:'F'},30),[{start:0,end:30,on:true}]);
 });
+
+import {matchingCycles} from '../web/model.mjs';
+test('matches full exact intervals across volumes and colours, excluding illustrations and fixed lights',()=>{
+ const chatham=data.lights.find(r=>r.id==='pac-518');
+ const atkinson=data.lights.find(r=>r.id==='pac-386');
+ const invented={...peggy,id:'illustrated',durations:null};
+ const sector={...peggy,id:'sector',colour:'W G'};
+ const closer={...peggy,id:'same',lon:-64};
+ const lights=[chatham,peggy,atkinson,invented,sector,closer];
+ const matches=matchingCycles(lights,peggy);
+ assert.deepEqual(matches.map(x=>x.light.id),['pac-518','same']);
+ assert.ok(matches[0].km>matches[1].km);
+ for(const r of [invented,sector,{...peggy,rhythm:'F'},{...peggy,period:12}]){
+   assert.deepEqual(matchingCycles(lights,r),[]);
+ }
+});
+test('colour filters are exact and a name has priority over a chart area',()=>{
+ const green=search(data.lights,data.sections,'Peggy','Atlantic','G');
+ assert.ok(green.length && green.every(r=>r.colour==='G'));
+ assert.ok(green.some(r=>r.id==='atl-486'));
+ assert.ok(!green.includes(peggy));
+ assert.equal(search(data.lights,data.sections,'LL 487','Atlantic','multiple').length,0);
+ const other={...peggy,id:'other',name:'New Light',section:'place'};
+ assert.equal(search([other,peggy],{...data.sections,place:{area:peggy.name,volume:'Atlantic'}},peggy.name,'')[0],peggy);
+});

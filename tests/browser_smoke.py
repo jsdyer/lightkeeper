@@ -165,6 +165,7 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                page.route("https://tile.openstreetmap.org/**", lambda route: route.abort())
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.get_by_role("heading", name="Peggy's Point", exact=True).first.wait_for()
                 assert page.locator("#map-light").inner_text() == "Peggy's Point"
@@ -177,6 +178,30 @@ def main():
                 assert "Point lit" in page.locator("#time-ruler output").inner_text()
                 assert "Wharf dark" in page.locator("#time-ruler output").inner_text()
                 assert "photo_place=peggys-cove" in page.locator("#photo-window").get_attribute("href")
+                assert "Chatham Point" in page.inner_text("#twins")
+                page.locator("#twins button").click()
+                assert page.input_value("#near") == "pac-518"
+                assert page.url.endswith("compare=pac-518")
+                page.locator("#time-ruler button").click()
+                page.wait_for_function("Number(document.querySelector('#time-ruler input').value)>0")
+                page.locator("#time-ruler input").fill("1.6")
+                assert page.inner_text("#time-ruler button") == "Play clock"
+                assert page.inner_text("#time-ruler output").count("dark")==2
+                page.select_option("#time-ruler select","30")
+                assert "6 flashes start" in page.inner_text("#time-ruler")
+                page.select_option("#colour","G")
+                assert page.locator("#rows button").count()>0
+                assert "Green" in page.inner_text("#map-pattern")
+                page.click("#reset")
+                page.fill("#query","LL 881")
+                page.locator("#query").press("ArrowDown")
+                page.keyboard.press("Enter")
+                assert page.inner_text("#name") == "Henry Island"
+                assert page.is_hidden("#suggestions")
+                page.locator('[data-light="nl-1"]').click()
+                assert "Cape Race" in page.inner_text("#name")
+                assert page.input_value("#query")==page.input_value("#colour")==page.input_value("#coast")==""
+                page.click("#reset")
                 page.locator("#preview button").click()
                 assert page.locator("#preview button").inner_text() == "Pause signal"
                 page.locator("#query").fill("Point Atkinson")
